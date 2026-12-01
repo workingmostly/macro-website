@@ -1,14 +1,15 @@
 ---
 import { site } from '../../config';
 
-const faqs: { q: string; a: string; id?: string }[] = [
+// `link` adds a link after the answer, e.g. to a page with the details.
+const faqs: { q: string; a: string; id?: string; link?: { href: string; label: string } }[] = [
   {
     q: 'How do I get Macro?',
     a: `Macro is in public beta on TestFlight, Apple's app for testing new apps. Tap "${site.ctaLabel}" on your iPhone, install TestFlight if you don't have it, and you're in. It needs iOS 17 or later.`,
   },
   {
     q: 'Is Macro really free?',
-    a: "Yes, and it'll stay free. There are no ads, and you're not paying with your data either: Macro has no server, so we never see what you log.",
+    a: "Logging and goals are free, and they'll stay free. Macro+ is an optional upgrade, yearly or one-off, that adds Home and Lock Screen widgets and app icons and helps fund Macro. There are no ads, and you're not paying with your data either: Macro has no server, so we never see what you log.",
   },
   {
     q: "I don't know how many calories are in my food. Is Macro for me?",
@@ -46,6 +47,7 @@ const faqs: { q: string; a: string; id?: string }[] = [
   {
     q: 'What data do you collect?',
     a: "None. Macro has no server, no account, no analytics and no ads. Everything you log stays on your device and, if you sync, in your own iCloud, which we can't access.",
+    link: { href: '/privacy-policy', label: 'Read the privacy policy' },
   },
   {
     q: 'Is Macro on Android or iPad?',
@@ -76,7 +78,15 @@ const faqs: { q: string; a: string; id?: string }[] = [
                 </svg>
               </span>
             </summary>
-            <p class="max-w-2xl pr-12 pb-7 text-[17px] leading-relaxed text-muted">{item.a}</p>
+            <p class="max-w-2xl pr-12 pb-7 text-[17px] leading-relaxed text-muted">
+              {item.a}
+              {item.link && (
+                <>
+                  {' '}
+                  <a href={item.link.href} class="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{item.link.label}</a>.
+                </>
+              )}
+            </p>
           </details>
         ))
       }

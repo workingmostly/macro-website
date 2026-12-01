@@ -1,94 +1,127 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/sections/Nav.astro';
-import Footer from '../components/sections/Footer.astro';
+import TextPage from '../layouts/TextPage.astro';
 import { site } from '../config';
+
+const link = 'text-ios-blue hover:underline';
 ---
 
-<Base title="Privacy Policy - Macro" description="What happens to your data in Macro, in plain English.">
-  <Nav />
-  <main class="px-3 pt-22 sm:px-4 sm:pt-4">
-    <div class="rounded-card bg-surface px-6 pt-16 pb-16 text-center sm:pt-44 sm:pb-20">
-      <p class="eyebrow text-ios-blue">Privacy Policy</p>
-      <h1 class="display mx-auto mt-5 max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)]">Your data stays yours.</h1>
-      <p class="mt-6 text-muted">Last updated: September 2026</p>
-    </div>
+<TextPage
+  title="Privacy Policy - Macro"
+  description="What happens to your data in Macro, in plain English."
+  eyebrow="Privacy Policy"
+  headline="Your data stays yours."
+  updated="December 2026"
+>
+  <p>
+    Macro is a simple calorie and protein tracker made by an independent developer ({site.studioName}). This policy
+    explains, plainly, what happens to your data.
+  </p>
 
-    <article
-      class="mx-auto max-w-2xl px-3 pt-16 pb-8 text-[17px] leading-relaxed text-ink/75 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_li]:mt-2 [&_p]:mt-4 [&_strong]:text-ink [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
-    >
-      <p>
-        Macro is a simple calorie and protein tracker made by an independent developer ({site.studioName}). This
-        policy explains, plainly, what happens to your data.
-      </p>
+  <h2>The short version</h2>
+  <p>
+    Macro doesn't have a server, doesn't run analytics, doesn't show ads, and doesn't ask you to create an account.
+    What you log stays on your iPhone and, if you're signed in to iCloud, in your own private iCloud account. It never
+    reaches us, because we don't have anywhere for it to go.
+  </p>
 
-      <h2>The short version</h2>
-      <p>
-        Macro doesn't have a server, doesn't run analytics, doesn't show ads, and doesn't ask you to create an
-        account. Everything you log stays on your device and, if you turn on iCloud sync, in your own private iCloud
-        account — never on our servers, because we don't have any.
-      </p>
+  <h2>What Macro stores</h2>
+  <ul>
+    <li>
+      <strong>Your meals:</strong> calories, protein and, if you track them, carbs, fat and fibre, with the meal's label
+      (Breakfast, Lunch, Dinner or Snack), the time, and, if food emojis are on, an emoji for the meal (suggested by
+      Macro or picked by you).
+    </li>
+    <li>
+      <strong>For meals you describe by voice:</strong> the text of what you said, a short name for the meal, and Macro's
+      first estimate, kept with that meal so Macro can recognise it next time you describe it the same way. Your voice
+      itself is never recorded or kept. These are deleted along with the meal.
+    </li>
+    <li>
+      <strong>Your goals and preferences:</strong> for example your calorie and protein goals, which macros you track,
+      when your day starts, your reminder settings, and the maintenance calories and weekly goal the goal calculator
+      works out. The height, weight, age and other details you enter in the calculator are only used to work out your
+      goals there and then; they aren't saved.
+    </li>
+    <li>
+      <strong>Reminders:</strong> if you turn on meal reminders, Macro schedules notifications on your iPhone at the
+      times you usually log meals. They're created on the device and never leave it.
+    </li>
+    <li>
+      <strong>Widgets:</strong> today's totals and goals are shared with Macro's own Home Screen and Lock Screen widgets,
+      on your iPhone only.
+    </li>
+  </ul>
+  <p>Macro only uses any of this to show it back to you and to make logging quicker.</p>
 
-      <h2>What Macro stores</h2>
-      <ul>
-        <li>
-          The meals you log: calories, protein, and (if you turn tracking on) carbs, fat, and fibre, along with the
-          label (Breakfast, Lunch, Dinner, Snack) and time you logged them.
-        </li>
-        <li>Your daily goals and app preferences (e.g. which macros you track, when your day starts).</li>
-        <li>
-          If you turn on meal reminders, the app schedules local notifications on your device from the times you've
-          logged meals. Those notifications never leave the device.
-        </li>
-      </ul>
-      <p>This is all the app is for — it isn't used for anything beyond showing it back to you.</p>
+  <h2>How voice estimates work</h2>
+  <p>
+    When you describe a meal, your speech is turned into text by Apple's speech recognition. On iPhones and languages
+    that support it, this happens on the device; otherwise Apple's speech recognition service may process the audio,
+    under <a href="https://www.apple.com/legal/privacy/" class={link}>Apple's privacy policy</a>. Macro then works out
+    the calories and protein on your iPhone, from food data built into the app (<a href="/food-data" class={link}
+      >credited here</a
+    >) and, for anything that data doesn't cover, Apple Intelligence's on-device model. Neither your voice nor the text
+    is ever sent to us.
+  </p>
 
-      <h2>Where it's stored</h2>
-      <p>
-        By default, this data lives only in local storage on your device. If you turn on
-        <strong>"Sync with iCloud"</strong> in Settings, it's additionally stored in your own private iCloud database, using Apple's CloudKit — governed by
-        Apple's own privacy practices and your iCloud account. We (the developer) cannot see, access, or receive this
-        data at any point; it never passes through a server we operate, because Macro doesn't have one.
-      </p>
-      <p>
-        You can turn iCloud sync off at any time in Settings → iCloud &amp; Data, and you can permanently delete all
-        logged meals from within the app (Settings → iCloud &amp; Data → Delete all meals), which also removes them
-        from iCloud.
-      </p>
+  <h2>Where it's stored</h2>
+  <p>
+    Your data is stored on your iPhone. <strong>"Sync with iCloud"</strong> is on by default: while you're signed in to
+    iCloud, your meals are also stored in your own private iCloud database using Apple's CloudKit, so they survive a
+    reinstall or a new phone. Your goals and preferences are kept in your iCloud account too (iCloud key-value storage),
+    even with meal sync turned off. iCloud storage is covered by Apple's privacy practices and your iCloud account. We
+    can't see, access or receive any of it.
+  </p>
 
-      <h2>Third parties</h2>
-      <p>
-        Macro does not use any third-party analytics, advertising, or tracking SDKs. No data is sold, shared, or
-        transmitted to any third party. The only outside service involved is Apple's iCloud/CloudKit, which is
-        optional and under your control.
-      </p>
+  <h2>Your choices, and deleting your data</h2>
+  <ul>
+    <li>Turn meal sync off at any time in Settings → iCloud &amp; Data.</li>
+    <li>
+      Delete every meal in Settings → iCloud &amp; Data → Delete all meals. With sync on, this removes them from iCloud
+      too. Delete a single meal by swiping it on the Today screen.
+    </li>
+    <li>
+      To remove everything Macro keeps in iCloud, including goals and preferences, delete the app and then remove
+      Macro's data in the iOS Settings app → [your name] → iCloud → Manage Account Storage (or Storage) → Macro.
+    </li>
+    <li>Turn off microphone, speech recognition or notification access at any time in the iOS Settings app.</li>
+  </ul>
 
-      <h2>This website</h2>
-      <p>
-        This site doesn't use cookies, analytics or tracking scripts, and its fonts are served from the site itself
-        rather than a third party.
-      </p>
+  <h2>Purchases</h2>
+  <p>
+    Macro+ is bought through Apple's App Store. Apple handles the payment; we never see your payment details or Apple
+    Account. Macro only checks with the App Store, on your iPhone, whether you've unlocked Macro+.
+  </p>
 
-      <h2>Children's privacy</h2>
-      <p>
-        Macro is not directed at children under 13 and does not knowingly collect any information from anyone, of
-        any age — it simply stores what you choose to log, on your own device and iCloud account.
-      </p>
+  <h2>Third parties</h2>
+  <p>
+    Macro doesn't use any third-party analytics, advertising or tracking code, and no data is sold or shared. The only
+    outside services involved are Apple's: iCloud for sync, the App Store for purchases, and, on iPhones that can't do
+    it on the device, Apple's speech recognition.
+  </p>
 
-      <h2>Changes to this policy</h2>
-      <p>
-        If this policy ever changes, the update date at the top of this page will change too. Since the app doesn't
-        collect contact details, we can't notify you directly — check back here if you're curious.
-      </p>
+  <h2>This website</h2>
+  <p>
+    This site doesn't use cookies, analytics or tracking scripts, and its fonts are served from the site itself rather
+    than a third party.
+  </p>
 
-      <h2>Contact</h2>
-      <p>
-        Questions about this policy or the app can be sent to <a
-          href={`mailto:${site.contactEmail}`}
-          class="text-ios-blue hover:underline">{site.contactEmail}</a
-        >.
-      </p>
-    </article>
-  </main>
-  <Footer />
-</Base>
+  <h2>Children</h2>
+  <p>
+    Macro isn't meant for children, and its goal calculator is for adults. It doesn't collect information from anyone,
+    of any age: it only stores what you choose to log, on your own iPhone and iCloud account.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes, the date at the top of this page will change too. Macro doesn't collect contact details, so
+    we can't tell you directly; check back here if you're curious.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy or the app can be sent to <a href={`mailto:${site.contactEmail}`} class={link}
+      >{site.contactEmail}</a
+    >.
+  </p>
+</TextPage>

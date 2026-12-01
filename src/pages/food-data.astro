@@ -1,0 +1,77 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { site } from '../config';
+
+const link = 'text-ios-blue hover:underline';
+const odbl = 'https://opendatacommons.org/licenses/odbl/1-0/';
+const off = 'https://world.openfoodfacts.org';
+---
+
+<TextPage
+  title="Food Data - Macro"
+  description="Where the food data behind Macro's voice estimates comes from, and the licences it's used under."
+  eyebrow="Food data"
+  headline="Where the numbers come from."
+  updated="December 2026"
+>
+  <p>
+    When you log a meal by voice, Macro works out its calories and protein on your phone, from food data built into the
+    app. Nothing you say is sent to us. This page credits where that data comes from, as its licences ask.
+  </p>
+
+  <h2>UK food composition</h2>
+  <p>
+    Nutrition for everyday foods and dishes comes from <em
+      >McCance and Widdowson's The Composition of Foods Integrated Dataset</em
+    > (CoFID), Public Health England, 2021. Contains public sector information licensed under the <a
+      href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      class={link}>Open Government Licence v3.0</a
+    >. Macro adds its own names and UK portion sizes on top.
+  </p>
+
+  <h2>Supermarket products</h2>
+  <p>
+    Nutrition for supermarket own-brand products (Tesco, Sainsbury's, Asda, Morrisons, Waitrose, M&amp;S, Aldi, Lidl and
+    Co-op) comes from <a href={off} class={link}>Open Food Facts</a>, a free, collaborative database of food products.
+    Contains data from Open Food Facts, available under the <a href={odbl} class={link}>Open Database License</a>;
+    individual contents under the <a href="https://opendatacommons.org/licenses/dbcl/1-0/" class={link}
+      >Database Contents License</a
+    >.
+  </p>
+  <p>
+    The product file in the app is a selection from Open Food Facts, a Derivative Database that is itself available
+    under the <a href={odbl} class={link}>Open Database License</a>. You can <a
+      href="/open-food-facts-uk-products.tsv.gz"
+      download
+      class={link}>download it here</a
+    > as plain, tab-separated text (built from Open Food Facts' export of November 2026), along with <a
+      href="/open-food-facts-import.py"
+      class={link}>the script that made it</a
+    >: it keeps UK products from those supermarkets whose energy, protein, carbohydrate and fat are present and add up,
+    one per product name. Open Food Facts changes every day, so running the script again gives an up-to-date version
+    rather than this exact file.
+  </p>
+  <p>
+    Figures are as printed on packs and entered by Open Food Facts contributors, and products and recipes change. If
+    something looks wrong, you can correct it on <a href={off} class={link}>Open Food Facts</a>, and in Macro you can
+    always edit a meal's numbers.
+  </p>
+
+  <h2>Restaurant and coffee shop chains</h2>
+  <p>
+    Figures for chain menu items (for example McDonald's, Nando's, Greggs, Costa and Starbucks) are those each chain
+    publishes for the UK on its own website or nutrition guide, used with the chains' permission and checked in November
+    2026. Where a chain publishes calories only, protein, carbohydrate and fat are Macro's estimates from the
+    ingredients. Menus and recipes change, so figures may differ from what's served today.
+  </p>
+
+  <p>
+    Supermarket and restaurant names are used only to describe their products. Macro isn't connected with or endorsed
+    by any of them.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions can be sent to <a href={`mailto:${site.contactEmail}`} class={link}>{site.contactEmail}</a>.
+  </p>
+</TextPage>

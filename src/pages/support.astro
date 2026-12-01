@@ -1,0 +1,64 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { site } from '../config';
+
+const link = 'text-ios-blue hover:underline';
+---
+
+<TextPage
+  title="Support - Macro"
+  description="Help with Macro: logging by voice, iCloud sync, Macro+ and your data, and how to get in touch."
+  eyebrow="Support"
+  headline="Here to help."
+  updated="December 2026"
+>
+  <p>
+    Need a hand with Macro, found a bug, or have an idea? Email <a href={`mailto:${site.contactEmail}`} class={link}
+      >{site.contactEmail}</a
+    > and you'll hear back from the person who makes it.
+  </p>
+
+  <h2>Common questions</h2>
+
+  <h3>How do I log a meal by voice?</h3>
+  <p>
+    Hold the + button (or hold "Add" under any meal), describe what you ate, and let go. Macro estimates the calories
+    and protein, and you can change any number before or after it's logged. Describing meals needs iOS 26; the most
+    accurate estimates also use Apple Intelligence, where your iPhone supports it.
+  </p>
+
+  <h3>Why doesn't voice recognise my meal?</h3>
+  <p>
+    Without Apple Intelligence, Macro only logs meals its built-in food data fully recognises. Try naming each food and
+    how much, like "two eggs on toast", or turn on Apple Intelligence in the Settings app.
+  </p>
+
+  <h3>How accurate are the estimates?</h3>
+  <p>
+    They're estimates from food composition data, published nutrition information and Apple's on-device model, so they
+    can be off. They're a guide, not medical or dietary advice. Edit a meal's numbers and Macro uses yours next time you
+    describe it the same way.
+  </p>
+
+  <h3>My meals aren't syncing between devices.</h3>
+  <p>
+    Check you're signed in to the same iCloud account on each device, that Macro is switched on in the Settings app
+    under your name → iCloud → Apps Using iCloud (tap Show All), and that "Sync with iCloud" is on in Macro's Settings →
+    iCloud &amp; Data. Syncing can take a few minutes.
+  </p>
+
+  <h3>How do I restore Macro+ on a new phone?</h3>
+  <p>Open Settings → Macro+ and tap Restore Purchase, signed in with the Apple Account you bought it with.</p>
+
+  <h3>How do I cancel my Macro+ subscription?</h3>
+  <p>
+    In the Settings app, tap your name → Subscriptions → Macro+, or in Macro, open Settings → Macro+ → Manage
+    Subscription. You keep Macro+ until the end of the period you've paid for.
+  </p>
+
+  <h3>How do I delete my data?</h3>
+  <p>
+    See <a href="/privacy-policy" class={link}>the privacy policy</a> for how to delete your meals and everything Macro
+    keeps in iCloud.
+  </p>
+</TextPage>

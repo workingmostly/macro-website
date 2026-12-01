@@ -1,0 +1,35 @@
+---
+// A plain text page (privacy policy, food data, support): the nav, a rounded hero card with an eyebrow,
+// a display headline and the date it was last updated, then the copy as an article, then the footer.
+import Base from './Base.astro';
+import Nav from '../components/sections/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  updated: string;
+}
+
+const { title, description, eyebrow, headline, updated } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <main class="px-3 pt-22 sm:px-4 sm:pt-4">
+    <div class="rounded-card bg-surface px-6 pt-16 pb-16 text-center sm:pt-44 sm:pb-20">
+      <p class="eyebrow text-ios-blue">{eyebrow}</p>
+      <h1 class="display mx-auto mt-5 max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)]">{headline}</h1>
+      <p class="mt-6 text-muted">Last updated: {updated}</p>
+    </div>
+
+    <article
+      class="mx-auto max-w-2xl px-3 pt-16 pb-8 text-[17px] leading-relaxed text-ink/75 [&_code]:rounded [&_code]:bg-surface [&_code]:px-1.5 [&_code]:text-[15px] [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_h3]:mt-8 [&_h3]:-mb-2 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-[-0.02em] [&_h3]:text-ink [&_li]:mt-2 [&_p]:mt-4 [&_strong]:text-ink [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
+    >
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Base>

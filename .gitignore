@@ -18,3 +18,6 @@ Thumbs.db
 
 # python
 __pycache__/
+
+# fonts copied in to make the App Store screenshots
+app-store/.fonts/
