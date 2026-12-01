@@ -1,49 +1,24 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>07 App icons</title>
+<title>07 Icons</title>
 <link rel="stylesheet" href="base.css">
 <style>
-  h1 .warm {
-    background: linear-gradient(90deg, #ffb340, #ff6a3d 60%, #ff3b30);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  /* The six real icons, big, then the real in-app picker they're chosen from. */
-  .grid {
-    position: absolute; left: 100px; right: 100px; top: 690px;
-    display: grid; grid-template-columns: repeat(3, 340px); justify-content: space-between; row-gap: 70px;
-  }
-  .ic { position: relative; text-align: center; }
-  .ic .art { position: relative; width: 340px; height: 340px; }
-  .ic .glow { position: absolute; inset: 30px; width: 280px; height: 280px; border-radius: 22.5%;
-              filter: blur(50px) saturate(1.4); opacity: .7; transform: translateY(30px); }
-  .ic .face { position: relative; display: block; width: 340px; height: 340px; border-radius: 22.5%;
-              box-shadow: 0 0 0 1.5px rgba(255,255,255,.16), 0 30px 60px -16px rgba(0,0,0,.8); }
-  .ic span { display: block; margin-top: 24px; font-weight: 600; font-size: 40px; letter-spacing: -0.01em; color: #fff; }
-  .phone { left: 240px; top: 1740px; width: 840px; }
+  /* The real App Icon picker. */
 </style></head>
 <body><div id="stage">
-  <div class="aura" style="left:-300px; top:1000px; width:1000px; height:1000px; background:var(--purple); opacity:.3"></div>
-  <div class="aura" style="left:600px;  top:1700px; width:1000px; height:1000px; background:var(--orange); opacity:.25"></div>
-  <div class="sheen"></div>
+  <div class="blob" style="left:-360px; top:700px; width:1000px; height:1900px; --c:var(--purple); opacity:.24"></div>
+  <div class="blob" style="left:680px;  top:700px; width:1000px; height:1900px; --c:var(--blue); opacity:.22"></div>
 
   <div class="head">
-    <span class="chip plus">Macro+<span class="sep">·</span>App icons</span>
-    <h1>Make it <span class="warm">yours.</span></h1>
-    <p class="sub">Six app icons to choose from, with&nbsp;Macro+.</p>
+    <p class="eyebrow" style="color:var(--purple)">Macro+ · App icons</p>
+    <h1>Make it<br>yours.</h1>
   </div>
 
-  <!-- The six real app icons, in the order the app lists them -->
-  <div class="grid">
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-1024.png" alt=""></div><span>Midnight</span></div>
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-Daylight-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-Daylight-1024.png" alt=""></div><span>Daylight</span></div>
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-Graphite-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-Graphite-1024.png" alt=""></div><span>Graphite</span></div>
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-Ocean-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-Ocean-1024.png" alt=""></div><span>Ocean</span></div>
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-Forest-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-Forest-1024.png" alt=""></div><span>Forest</span></div>
-    <div class="ic"><div class="art"><img class="glow" src="assets/icons/AppIcon-Sunset-1024.png" alt=""><img class="face" src="assets/icons/AppIcon-Sunset-1024.png" alt=""></div><span>Sunset</span></div>
+  <div class="clip">
+    <div class="device hero" id="ph">
+      <div class="scr"><img src="assets/screens/icons.png" alt=""><div class="island"></div></div>
+    </div>
   </div>
-
-  <!-- The real App Icon picker (icons.png), running off the bottom edge -->
-  <div class="screen light phone"><img src="assets/screens/icons.png" alt=""></div>
 </div>
 <script src="base.js"></script>
 </body></html>

@@ -1,5 +1,8 @@
-/* Macro App Store screenshots: shared system.
-   Canvas is always designed at 1320 x 2868 (6.9"). base.js scales it for 6.3". */
+/* Macro App Store screenshots: shared system, in the website's visual language
+   (macro-website/src/styles/global.css and components/sections/*.astro).
+   Canvas is always designed at 1320 x 2868 (6.9"). base.js scales it for 6.3".
+   The site is laid out for a ~440pt phone viewport; this canvas is 3x that, so site
+   measurements are multiplied by about 3 (card radius 2.5rem -> 100px, and so on). */
 
 @font-face {
   font-family: 'Inter Tight';
@@ -13,17 +16,25 @@
 }
 
 :root {
-  --bg: #0b0b0e;
-  --white: #f5f5f7;
-  --grey: #b4b4ba;
-  --green: #34c759;
-  --green-hi: #3ddc68;
+  /* The site's tokens */
+  --ink: #0a0a0a;
+  --muted: #6e6e73;
+  --faint: #a1a1a6;
+  --line: #e5e5ea;
+  --surface: #f2f2f7;
+  --night: #0b0b0c;
   --blue: #007aff;
-  --blue-hi: #2b8cff;
+  --green: #34c759;
   --orange: #ff9500;
   --red: #ff3b30;
   --purple: #af52de;
-  --gutter: 100px;
+  --green-tint: #e3f7e8;
+  --blue-tint: #dbecff;
+  --orange-tint: #ffefd9;
+
+  --edge: 40px;          /* page margin around cards (site: 12-16px) */
+  --radius: 100px;       /* rounded-card, 2.5rem */
+  --card-top: 800px;     /* where the card starts under a two-line sub (738px under a one-line sub) */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +43,7 @@ html, body {
   width: 1320px;
   height: 2868px;
   overflow: hidden;
-  background: var(--bg);
+  background: #fff;
 }
 
 #stage {
@@ -40,187 +51,233 @@ html, body {
   width: 1320px;
   height: 2868px;
   overflow: hidden;
-  /* Lifted slightly at the top so tiles keep their edge in the dark-mode App Store */
-  background: linear-gradient(to bottom, #17171c 0%, var(--bg) 42%);
-  color: var(--white);
+  background: #fff;
+  color: var(--ink);
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transform-origin: 0 0;
 }
 
-/* ---------- Atmosphere: soft coloured light keyed to each slide's feature ---------- */
-.aura {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(150px);
-  pointer-events: none;
-}
-.sheen {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(110% 40% at 50% 0%, rgba(255,255,255,0.06), transparent 70%);
-  pointer-events: none;
-}
-
-/* ---------- Header band: brand row or chip at y = 150, then headline ---------- */
+/* ---------- Section header: eyebrow, display headline, muted sub. Centred, like the site. ---------- */
 .head {
   position: absolute;
-  left: var(--gutter); right: var(--gutter);
+  left: 60px; right: 60px;
+  /* Anchored to the page top, so the eyebrow and headline sit at the same height on every slide
+     as you swipe. The 110px gap under the sub is kept by moving the card instead: slides whose sub
+     runs to one line (02, 04, 07) set --card-top: 738px; two-line subs use the default 800px. */
   top: 150px;
+  text-align: center;
 }
-.brand {
-  display: flex; align-items: center; gap: 26px;
-  height: 84px;
-  font-family: 'Inter Tight', sans-serif;
-  font-weight: 700; font-size: 52px; letter-spacing: -0.03em;
-  color: #fff;
+.eyebrow {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
-.brand img {
-  width: 84px; height: 84px; border-radius: 19px;
-  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.16), 0 10px 30px rgba(0,0,0,0.5);
-}
-.chip {
-  display: inline-flex; align-items: center; gap: 16px;
-  height: 84px; padding: 0 34px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.09);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.14), inset 0 1.5px 0 rgba(255,255,255,0.12);
-  font-weight: 600; font-size: 40px; letter-spacing: -0.005em;
-  color: #fff;
-}
-.chip .dot { width: 18px; height: 18px; border-radius: 50%; }
-.chip .sep { opacity: .45; }
-.chip.plus {
-  background: linear-gradient(100deg, rgba(52,199,89,.24), rgba(0,122,255,.30));
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.20), inset 0 1.5px 0 rgba(255,255,255,0.18);
-}
-
+.eyebrow .np { text-transform: none; }   /* keeps "iOS" and "Macro+" as written */
 h1 {
-  margin-top: 54px;
-  font-family: 'Inter Tight', sans-serif;
-  font-weight: 700;
-  font-size: 158px;
-  line-height: 0.95;
-  letter-spacing: -0.048em;
-  color: #fff;
-}
-h1 .g { color: var(--green-hi); }
-h1 .b { color: var(--blue-hi); }
-h1 .gb {
-  background: linear-gradient(90deg, var(--green-hi) 5%, var(--blue-hi) 95%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.sub {
   margin-top: 40px;
-  font-size: 50px; line-height: 1.28; font-weight: 450;
-  letter-spacing: -0.014em;
-  color: var(--grey);
-  max-width: 1080px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  font-size: 136px;   /* the same on every slide: two lines, the largest that fits the longest line */
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+h1 .m { color: var(--faint); }   /* the site's grey "vs." */
+.sub {
+  margin: 40px auto 0;
+  max-width: 1040px;
+  font-size: 46px;
+  line-height: 1.36;
+  font-weight: 400;
+  letter-spacing: -0.006em;
+  color: var(--muted);
   text-wrap: balance;
 }
-.sub b { color: #fff; font-weight: 600; }
 
-/* ---------- Device: frameless screen, rim-lit edge, correct iPhone corner radius ---------- */
-.screen {
+/* Brand row, like the nav's logo */
+.brand {
+  display: inline-flex; align-items: center; gap: 26px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600; font-size: 60px; letter-spacing: -0.035em;
+}
+.brand img { width: 96px; height: 96px; border-radius: 22.5%; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5); }
+
+/* Pill badge, like the site's "New" */
+.badge {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 999px;
+  font-size: 38px; font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.badge.purple { background: rgba(175,82,222,.12); color: #8a3dba; }
+
+/* ---------- Cards: the site's rounded-card panels ---------- */
+.card {
   position: absolute;
-  aspect-ratio: 1320 / 2868;
-  border-radius: 12.5% / 5.753%;   /* 12.5% of width on both axes */
+  left: var(--edge); right: var(--edge);
+  top: var(--card-top); bottom: var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
   overflow: hidden;
-  background: #000;
-  box-shadow:
-    0 0 0 1.5px rgba(255,255,255,0.10),
-    0 60px 110px -30px rgba(0,0,0,0.9),
-    0 140px 220px -60px rgba(0,0,0,0.75);
+  isolation: isolate;
 }
-.screen img { display: block; width: 100%; height: 100%; }
-.screen::after {
-  content: '';
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  padding: 3px;
-  background: linear-gradient(168deg,
-    rgba(255,255,255,0.70) 0%,
-    rgba(255,255,255,0.22) 12%,
-    rgba(255,255,255,0.07) 40%,
-    rgba(255,255,255,0.06) 82%,
-    rgba(255,255,255,0.22) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-.screen.light {
-  box-shadow:
-    0 0 0 1.5px rgba(255,255,255,0.35),
-    0 60px 110px -30px rgba(0,0,0,0.9),
-    0 140px 220px -60px rgba(0,0,0,0.75);
+.card.green  { background: var(--green-tint); }
+.card.blue   { background: var(--blue-tint); }
+.card.orange { background: var(--orange-tint); }
+.card.dark   { background: var(--night); color: #fff; }
+
+/* How it works: radial-gradient(70% 60% at 50% 60%, glow, transparent) */
+.wash { position: absolute; inset: 0; pointer-events: none; }
+/* Hero / Compare: a soft glow. Like the site's .plus-glow, the blur is baked into a radial
+   gradient (a CSS blur filter leaves stray tiles when the 6.3" render scales the page). */
+.blob {
+  position: absolute; pointer-events: none;
+  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 72%, transparent) 35%,
+    color-mix(in srgb, var(--c) 30%, transparent) 65%, transparent 100%);
 }
 
-/* ---------- Callout: real pixels cropped from a capture (sized by base.js) ---------- */
+/* ---------- iPhone: the site's frame (.phone-device), at any width via --w ----------
+   Device 417 x 876pt, 12pt black bezel, 68pt outer / 56pt screen radius, 124 x 36pt island
+   11pt from the top, two light rings and a soft drop shadow. */
+.device {
+  --w: 820px;
+  isolation: isolate;
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) * 876 / 417);
+  padding: calc(var(--w) * 12 / 417);
+  border-radius: calc(var(--w) * 68 / 417);
+  background: #0c0c0d;
+  box-shadow:
+    0 0 0 calc(var(--w) * 2 / 417) #d6d6db,
+    0 0 0 calc(var(--w) * 3.5 / 417) #b4b4ba,
+    0 calc(var(--w) * 60 / 417) calc(var(--w) * 90 / 417) calc(var(--w) * -40 / 417) rgba(0,0,0,.35),
+    0 calc(var(--w) * 30 / 417) calc(var(--w) * 50 / 417) calc(var(--w) * -30 / 417) rgba(0,0,0,.25);
+}
+.device .scr {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: calc(var(--w) * 56 / 417);
+  overflow: hidden;
+  background: #f2f2f7;
+}
+.device .scr > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The captures are from an iPhone Pro Max (440pt wide), so the island is sized to its screen:
+   126 x 37pt, 11pt from the top. (Sized to the frame's 417pt it came out too big and too low,
+   crowding the app's step bars just under it.) Screen width = --w x 393/417. */
+.device .island {
+  --sw: calc(var(--w) * 393 / 417);
+  position: absolute; z-index: 5;
+  top: calc(var(--sw) * 11 / 440); left: 50%;
+  width: calc(var(--sw) * 126 / 440); height: calc(var(--sw) * 37 / 440);
+  border-radius: calc(var(--sw) * 18.5 / 440);
+  background: #000;
+  transform: translateX(-50%);
+}
+.device .home {
+  position: absolute; z-index: 5;
+  bottom: calc(var(--w) * 8 / 417); left: 50%;
+  width: calc(var(--w) * 138 / 417); height: calc(var(--w) * 5 / 417);
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+/* The site's .ghost-touch: a 56pt grey fingertip with a white ring */
+.device .touch {
+  position: absolute; z-index: 6;
+  width: calc(var(--w) * 56 / 417); height: calc(var(--w) * 56 / 417);
+  margin: calc(var(--w) * -28 / 417) 0 0 calc(var(--w) * -28 / 417);
+  border-radius: 50%;
+  background: rgba(0,0,0,.14);
+  box-shadow: 0 0 0 calc(var(--w) * 1.5 / 417) rgba(255,255,255,.9), 0 calc(var(--w) * 4 / 417) calc(var(--w) * 14 / 417) rgba(0,0,0,.18);
+}
+
+/* ---------- Callout: real pixels cropped from a capture (sized by base.js), floating as a
+   white card with the site's soft, light shadow ---------- */
 .crop {
   position: absolute;
   overflow: hidden;
   background-repeat: no-repeat;
   box-shadow:
-    0 0 0 1.5px rgba(255,255,255,0.12),
-    0 50px 90px -20px rgba(0,0,0,0.8),
-    0 12px 30px rgba(0,0,0,0.45);
-}
-.crop.rim::after {
-  content: '';
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  padding: 2.5px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.05) 80%, rgba(255,255,255,0.16));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+    0 0 0 1.5px rgba(0,0,0,.04),
+    0 60px 120px -50px rgba(0,0,0,.38),
+    0 16px 40px -20px rgba(0,0,0,.16);
 }
 
-/* ---------- Giant thin numerals, echoing the app's entry screen ---------- */
+/* ---------- Speech bubble, like the site's voice demo ---------- */
+.bubble {
+  position: absolute;
+  padding: 40px 54px 44px;
+  border-radius: 64px 64px 18px 64px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgba(0,0,0,.03), 0 40px 90px -36px rgba(0,0,0,.35);
+  font-size: 54px; line-height: 1.25; letter-spacing: -0.012em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---------- Numerals ---------- */
 .num {
-  position: absolute;
   font-family: 'Inter Tight', sans-serif;
-  font-weight: 170;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
   white-space: nowrap;
 }
-.num small { font-size: 0.4em; letter-spacing: -0.02em; font-weight: 300; margin-left: 0.05em; }
-.num.green { color: var(--green-hi); text-shadow: 0 0 90px rgba(52,199,89,.5); }
-.num.blue  { color: var(--blue-hi);  text-shadow: 0 0 90px rgba(0,122,255,.6); }
+.num.thin { font-family: 'Inter', sans-serif; font-weight: 200; letter-spacing: -0.04em; }
+.num small { font-size: 0.36em; letter-spacing: -0.02em; margin-left: 0.06em; color: var(--muted); font-weight: 400; }
+.label {   /* the app's small coloured caps: CALORIES / PROTEIN */
+  font-size: 34px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+}
+/* Step titles, like How it works: grey "1." then the title */
+.steptitle {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600; font-size: 64px; line-height: 1.05; letter-spacing: -0.03em;
+}
+.steptitle span { color: rgba(10,10,10,.3); }
 
-/* ---------- Step pills ---------- */
-.step {
-  position: absolute;
-  display: inline-flex; align-items: center; gap: 20px;
-  height: 92px; padding: 0 38px 0 14px;
-  border-radius: 999px;
-  background: rgba(20,20,24,0.72);
-  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.14), 0 20px 50px rgba(0,0,0,.5);
-  font-weight: 600; font-size: 42px; letter-spacing: -0.01em; color: #fff;
-  white-space: nowrap;
-}
-.step b {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 66px; height: 66px; border-radius: 50%;
-  font-size: 38px; font-weight: 700;
-}
-.step.green b { background: var(--green); color: #04210c; }
-.step.blue b  { background: var(--blue); color: #fff; }
+/* ---------- The shared layout: every slide is the header, then one big thing ----------
+   A phone slide puts its phone in .clip > .device.hero: 1200px wide (91% of the slide), its top
+   at 620px, running off the bottom. .clip is the slide's own size, which stops headless Chrome
+   painting a stray strip where the phone leaves the page. Non-phone slides start at 620 too. */
+.clip { position: absolute; left: 0; top: 0; width: 1320px; height: 2868px; overflow: hidden; }
+.device.hero { --w: 1200px; left: 60px; top: 620px; height: 2248px; }   /* ends exactly at the page bottom */
+/* A phone that runs off the page ends at the page edge, with no bottom bezel or corners left to
+   paint beyond it (headless Chrome otherwise leaves a stray strip there). Set its height so it
+   ends at 2868. */
+.device.hero, .device.run { padding-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.device.hero .scr, .device.run .scr { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 
-/* ---------- Touch hint: a soft fingertip with a blurred motion streak above it (an upward
-   swipe). Deliberately no chevron, track or knob, so it reads as a touch, not as app UI. ---------- */
-.touch {
-  position: absolute; width: 110px; height: 110px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.42) 0, rgba(255,255,255,.18) 70%);
-  box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 0 60px rgba(255,255,255,.4);
+/* ---------- A drag in progress: fingertip, the trail it left, and an arrow ----------
+   Put .drag inside a phone's .scr with left/top as % of the screen (the fingertip's centre).
+   Sized from the phone's --w, so it reads the same at any phone size. The trail runs down from
+   the fingertip (where it came from); the chevron above shows which way it's going. */
+.device .drag {
+  --f: calc(var(--w) * 62 / 417);          /* fingertip diameter */
+  position: absolute; z-index: 6; width: 0; height: 0;
 }
-.touch::before {
-  content: ''; position: absolute; left: 22px; bottom: 55px; width: 66px; height: 230px;
-  border-radius: 33px;
-  background: linear-gradient(to top, rgba(255,255,255,.34), rgba(255,255,255,0));
-  filter: blur(8px);
+.device .drag .trail {
+  position: absolute; left: calc(var(--f) * -0.36); top: 0;
+  width: calc(var(--f) * 0.72); height: calc(var(--f) * 4.2);
+  border-radius: calc(var(--f) * 0.36);
+  background: linear-gradient(to bottom, rgba(10,10,10,.20), rgba(10,10,10,.07) 55%, rgba(10,10,10,0));
+}
+.device .drag .tip {
+  position: absolute; left: calc(var(--f) * -0.5); top: calc(var(--f) * -0.5);
+  width: var(--f); height: var(--f); border-radius: 50%;
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 0 0 calc(var(--w) * 2 / 417) rgba(255,255,255,.95),
+              0 calc(var(--w) * 6 / 417) calc(var(--w) * 18 / 417) rgba(0,0,0,.22),
+              inset 0 0 0 calc(var(--w) * 1 / 417) rgba(0,0,0,.06);
+  backdrop-filter: blur(2px);
+}
+.device .drag .arrow {
+  position: absolute; left: calc(var(--f) * -0.32); top: calc(var(--f) * -1.55);
+  width: calc(var(--f) * 0.64); height: calc(var(--f) * 0.64);
 }

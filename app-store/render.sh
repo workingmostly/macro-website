@@ -13,7 +13,7 @@ shoot() {  # html, out.png, width, height, query
   local profile=$(mktemp -d)
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
     --user-data-dir="$profile" --window-size=$3,$4 --virtual-time-budget=4000 \
-    --default-background-color=0b0b0eff \
+    --default-background-color=ffffffff \
     --screenshot="$2" "file://$PWD/$1$5" >/dev/null 2>&1
   rm -rf "$profile"
 }

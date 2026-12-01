@@ -1,38 +1,27 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>02 Two drags</title>
+<title>02 Drag</title>
 <link rel="stylesheet" href="base.css">
 <style>
-  .p1 { left: 100px; top: 820px;  width: 620px; }
-  .p2 { left: 600px; top: 1400px; width: 620px; }
-  .n1 { left: 772px; top: 890px;  font-size: 290px; }
-  .n2 { left: 90px;  top: 2290px; font-size: 330px; }
-  .s1 { left: 780px; top: 1170px; }
-  .s2 { left: 100px; top: 2650px; }
+  /* The calories step mid-drag: the fill (the screen's green, up to the line) stops part-way,
+     at 580 kcal, with a fingertip pulling its edge up. The app's own two-step bar at the top
+     shows protein is next. Fill edge in the capture: native y 789 of 2868 (27.5%). */
 </style></head>
 <body><div id="stage">
-  <div class="aura" style="left:-300px; top:700px;  width:1100px; height:1400px; background:var(--green); opacity:.45"></div>
-  <div class="aura" style="left:520px;  top:1500px; width:1100px; height:1500px; background:var(--blue);  opacity:.6"></div>
-  <div class="sheen"></div>
+  <div class="blob" style="left:-360px; top:700px; width:1000px; height:1900px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:680px;  top:700px; width:1000px; height:1900px; --c:var(--blue); opacity:.24"></div>
 
   <div class="head">
-    <span class="chip"><span class="dot" style="background:var(--green)"></span>Logging</span>
-    <h1>Log a meal in <span class="gb">two&nbsp;drags.</span></h1>
-    <p class="sub">No barcodes, no searching, no&nbsp;photos.</p>
+    <p class="eyebrow" style="color:var(--green)">How it works</p>
+    <h1>Log a meal<br>in two&nbsp;drags.</h1>
   </div>
 
-  <div class="num green n1">730</div>
-  <div class="step green s1"><b>1</b>Calories</div>
-
-  <div class="screen p1"><img src="assets/screens/dark-entry-calories.png" alt=""></div>
-  <!-- Fingertip only (no drawn track), so it reads as a touch rather than a control -->
-  <div class="touch" style="left:355px; top:1821px;"></div>
-
-  <div class="screen p2"><img src="assets/screens/dark-entry-protein.png" alt=""></div>
-  <div class="touch" style="left:855px; top:2374px;"></div>
-
-  <div class="num blue n2">74<small>g</small></div>
-  <div class="step blue s2"><b>2</b>Protein</div>
+  <div class="clip">
+    <div class="device hero" id="ph">
+      <div class="scr"><img src="assets/screens/entry-calories-mid.png" alt=""><div class="island"></div>
+        <div class="drag" style="left:85%; top:27.5%"><div class="trail"></div><div class="tip"></div><svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="rgba(10,10,10,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
 </div>
 <script src="base.js"></script>
 </body></html>

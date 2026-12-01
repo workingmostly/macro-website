@@ -3,26 +3,23 @@
 <title>01 Today</title>
 <link rel="stylesheet" href="base.css">
 <style>
-  .phone { left: 240px; top: 950px; width: 840px; }
+  /* Today, with the totals card opened (carbs and fat). */
 </style></head>
 <body><div id="stage">
-  <div class="aura" style="left:-260px; top:900px; width:1100px; height:1100px; background:var(--green); opacity:.55"></div>
-  <div class="aura" style="left:480px; top:1000px; width:1100px; height:1100px; background:var(--blue); opacity:.7"></div>
-  <div class="aura" style="left:200px; top:-300px; width:900px; height:600px; background:var(--blue); opacity:.16"></div>
-  <div class="sheen"></div>
+  <!-- Green and blue washes either side of the phone, like the fork and knife -->
+  <div class="blob" style="left:-360px; top:700px; width:1000px; height:1900px; --c:var(--green); opacity:.38"></div>
+  <div class="blob" style="left:680px;  top:700px; width:1000px; height:1900px; --c:var(--blue); opacity:.30"></div>
 
   <div class="head">
-    <div class="brand"><img src="assets/icons/AppIcon-1024.png" alt="">Macro</div>
-    <h1>Food tracking, <span class="g">without</span> the fixation.</h1>
-    <p class="sub">Calories and protein, logged in&nbsp;seconds.</p>
+    <p class="eyebrow" style="color:var(--green)">Calories and protein</p>
+    <h1>Food tracking,<br>without the&nbsp;fixation.</h1>
   </div>
 
-  <div class="screen phone"><img src="assets/screens/dark-today-after-dinner.png" alt=""></div>
-  <!-- Stats card from dark-today-after-dinner.png (native 62..1258 x 414..719), lifted at 1.2x its
-       on-screen size (0.6364 x 1.2 = 0.7636), centred on the screen and balanced between
-       "Today" and "Breakfast" (about 35px clear of each). -->
-  <div class="crop rim" data-src="assets/screens/dark-today-after-dinner.png" data-box="62 414 1196 305" data-s="0.7636" data-r="92"
-       style="left:203px; top:1204px;"></div>
+  <div class="clip">
+    <div class="device hero" id="ph">
+      <div class="scr"><img src="assets/screens/today-expanded.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
 </div>
 <script src="base.js"></script>
 </body></html>

@@ -3,54 +3,58 @@
 <title>08 Privacy</title>
 <link rel="stylesheet" href="base.css">
 <style>
-  .nos { position: absolute; left: 100px; right: 100px; top: 890px; }
+  /* The same header as every slide, then the site's Privacy list in a blue-tint card where the
+     phones start, and a sign-off in the one dark card (the site's Compare "Macro" card). */
+  .priv { top: 620px; bottom: auto; height: 1220px; }
+  .priv .in { position: absolute; left: 90px; right: 90px; top: 90px; }
+  .priv .lead { font-size: 50px; line-height: 1.35; letter-spacing: -0.008em; color: rgba(10,10,10,.62); }
+  .nos { margin-top: 64px; display: grid; gap: 30px; }
   .no {
-    display: flex; align-items: center; gap: 40px;
-    height: 300px;
-    border-top: 1.5px solid rgba(255,255,255,.12);
-    font-family: 'Inter Tight', sans-serif; font-weight: 600;
-    font-size: 118px; letter-spacing: -0.04em; color: #fff;
+    display: flex; align-items: center; gap: 44px;
+    height: 180px; padding: 0 56px;
+    border-radius: 52px;
+    background: rgba(255,255,255,.72);
+    font-size: 62px; font-weight: 500; letter-spacing: -0.015em;
   }
-  .no:last-child { border-bottom: 1.5px solid rgba(255,255,255,.12); }
-  .no i {
-    flex: none; position: relative; width: 96px; height: 96px; border-radius: 50%;
-    background: rgba(52,199,89,.16); box-shadow: inset 0 0 0 3px var(--green), 0 0 40px rgba(52,199,89,.35);
-  }
-  .no i::after {   /* tick */
-    content: ''; position: absolute; left: 30px; top: 22px; width: 24px; height: 42px;
-    border-right: 9px solid var(--green-hi); border-bottom: 9px solid var(--green-hi);
-    border-radius: 2px; transform: rotate(42deg);
-  }
-  .sign {
-    position: absolute; left: 100px; right: 100px; bottom: 290px;
-    display: flex; align-items: center; gap: 40px;
-  }
-  .sign img { width: 200px; height: 232px; border-radius: 22.5%;
-    box-shadow: 0 0 0 1.5px rgba(255,255,255,.16), 0 30px 80px rgba(0,0,0,.7), 0 0 120px rgba(52,199,89,.25); }
-  .sign b { display: block; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.04em; color: #fff; line-height: 1; }
-  .sign span { display: block; margin-top: 16px; font-size: 44px; font-weight: 450; letter-spacing: -0.012em; color: var(--grey); }
+  .no i { flex: none; position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--blue); }
+  .no i svg { position: absolute; inset: 0; margin: auto; }
+
+  .sign { top: 1880px; }
+  .sign .top { position: absolute; left: 80px; top: 80px; z-index: 2; }
+  .sign .brand { color: #fff; font-size: 64px; gap: 28px; }
+  .sign .brand img { width: 88px; height: 88px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.14); }
+  .sign .tag { margin-top: 30px; font-size: 46px; letter-spacing: -0.01em; color: rgba(255,255,255,.6); }
+  .sign .device { --w: 760px; left: 240px; top: 330px;
+    box-shadow: 0 0 0 calc(var(--w) * 2 / 417) #d6d6db, 0 0 0 calc(var(--w) * 3.5 / 417) #8e8e93; }
 </style></head>
 <body><div id="stage">
-  <div class="aura" style="left:-300px; top:900px;  width:1300px; height:1300px; background:var(--green); opacity:.36"></div>
-  <div class="aura" style="left:500px;  top:1900px; width:1100px; height:1100px; background:var(--blue);  opacity:.35"></div>
-  <div class="sheen"></div>
-
   <div class="head">
-    <span class="chip"><span class="dot" style="background:var(--green)"></span>Privacy</span>
-    <h1>Your food is your <span class="g">business.</span></h1>
-    <p class="sub">Your meals stay on your iPhone, and in your own iCloud if you&nbsp;sync.</p>
+    <p class="eyebrow" style="color:var(--blue)">Privacy</p>
+    <h1>Your food is<br>your&nbsp;business.</h1>
   </div>
 
-  <div class="nos">
-    <div class="no"><i></i>No account</div>
-    <div class="no"><i></i>No ads</div>
-    <div class="no"><i></i>No server</div>
-    <div class="no"><i></i>No trackers</div>
+  <div class="card blue priv">
+    <div class="in">
+      <p class="lead">Your meals stay on your iPhone, and in your own iCloud if you&nbsp;sync.</p>
+      <div class="nos">
+        <div class="no"><i><svg width="40" height="40" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>No account</div>
+        <div class="no"><i><svg width="40" height="40" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>No server</div>
+        <div class="no"><i><svg width="40" height="40" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>No ads</div>
+        <div class="no"><i><svg width="40" height="40" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>No trackers or analytics</div>
+      </div>
+    </div>
   </div>
 
-  <div class="sign">
-    <img src="assets/icons/AppIcon-1024.png" alt="">
-    <div><b>Macro</b><span>Food tracking, without the fixation.</span></div>
+  <div class="card dark sign">
+    <div class="blob" style="left:-260px;  bottom:-260px; width:760px; height:760px; --c:#1f8a3c; opacity:.55"></div>
+    <div class="blob" style="right:-260px; bottom:-260px; width:760px; height:760px; --c:#1f8a3c; opacity:.55"></div>
+    <div class="top">
+      <div class="brand"><img src="assets/icons/AppIcon-1024.png" alt="">Macro</div>
+      <p class="tag">Food tracking, without the fixation.</p>
+    </div>
+    <div class="device">
+      <div class="scr"><img src="assets/screens/today-after-dinner.png" alt=""><div class="island"></div></div>
+    </div>
   </div>
 </div>
 <script src="base.js"></script>

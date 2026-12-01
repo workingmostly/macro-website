@@ -3,34 +3,24 @@
 <title>05 Goals</title>
 <link rel="stylesheet" href="base.css">
 <style>
-  h1 .o { color: #ffa733; }
-  /* The suggested goals as giant numerals, then the real screen they come from,
-     running off the bottom edge (its lower half is empty space and a button). */
-  .n1 { left: 92px;   top: 960px; font-size: 270px; }
-  .n2 { right: 100px; top: 960px; font-size: 270px; text-align: right; }
-  .lbl { position: absolute; top: 1205px; font-size: 44px; font-weight: 550; letter-spacing: -0.012em; color: var(--grey); }
-  .l1 { left: 100px; }
-  .l2 { right: 100px; }
-  .phone { left: 240px; top: 1540px; width: 840px; }
+  /* The "Set your goals" page of onboarding: the same calorie and protein rows as Settings, with
+     the calculator a tap away. The phone sits 80px lower than on the other slides, so the page's
+     Start tracking button falls wholly below the slide instead of being half cut off. */
 </style></head>
 <body><div id="stage">
-  <div class="aura" style="left:-100px; top:1500px; width:1520px; height:1500px; background:var(--orange); opacity:.45"></div>
-  <div class="aura" style="left:-300px; top:700px;  width:900px;  height:700px;  background:var(--green);  opacity:.28"></div>
-  <div class="aura" style="left:720px;  top:700px;  width:900px;  height:700px;  background:var(--blue);   opacity:.36"></div>
-  <div class="sheen"></div>
+  <div class="blob" style="left:-360px; top:700px; width:1000px; height:1900px; --c:var(--orange); opacity:.30"></div>
+  <div class="blob" style="left:680px;  top:700px; width:1000px; height:1900px; --c:var(--orange); opacity:.20"></div>
 
   <div class="head">
-    <span class="chip"><span class="dot" style="background:var(--orange)"></span>Goal calculator</span>
-    <h1>Know what to <span class="o">aim&nbsp;for.</span></h1>
-    <p class="sub">Calories and protein, worked out from your&nbsp;stats.</p>
+    <p class="eyebrow" style="color:var(--orange)">Goals</p>
+    <h1>Set your goals<br>in&nbsp;seconds.</h1>
   </div>
 
-  <div class="num green n1">1,960</div>
-  <div class="lbl l1">calories a day</div>
-  <div class="num blue n2">170<small>g</small></div>
-  <div class="lbl l2">protein a day</div>
-
-  <div class="screen light phone"><img src="assets/screens/goals.png" alt=""></div>
+  <div class="clip">
+    <div class="device hero" id="ph" style="top:700px; height:2168px;">
+      <div class="scr"><img src="assets/screens/onboarding-goals.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
 </div>
 <script src="base.js"></script>
 </body></html>
