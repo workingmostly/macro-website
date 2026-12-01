@@ -1,0 +1,226 @@
+/* Macro App Store screenshots: shared system.
+   Canvas is always designed at 1320 x 2868 (6.9"). base.js scales it for 6.3". */
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+:root {
+  --bg: #0b0b0e;
+  --white: #f5f5f7;
+  --grey: #b4b4ba;
+  --green: #34c759;
+  --green-hi: #3ddc68;
+  --blue: #007aff;
+  --blue-hi: #2b8cff;
+  --orange: #ff9500;
+  --red: #ff3b30;
+  --purple: #af52de;
+  --gutter: 100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1320px;
+  height: 2868px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#stage {
+  position: relative;
+  width: 1320px;
+  height: 2868px;
+  overflow: hidden;
+  /* Lifted slightly at the top so tiles keep their edge in the dark-mode App Store */
+  background: linear-gradient(to bottom, #17171c 0%, var(--bg) 42%);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transform-origin: 0 0;
+}
+
+/* ---------- Atmosphere: soft coloured light keyed to each slide's feature ---------- */
+.aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  pointer-events: none;
+}
+.sheen {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(110% 40% at 50% 0%, rgba(255,255,255,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- Header band: brand row or chip at y = 150, then headline ---------- */
+.head {
+  position: absolute;
+  left: var(--gutter); right: var(--gutter);
+  top: 150px;
+}
+.brand {
+  display: flex; align-items: center; gap: 26px;
+  height: 84px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700; font-size: 52px; letter-spacing: -0.03em;
+  color: #fff;
+}
+.brand img {
+  width: 84px; height: 84px; border-radius: 19px;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.16), 0 10px 30px rgba(0,0,0,0.5);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 16px;
+  height: 84px; padding: 0 34px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.14), inset 0 1.5px 0 rgba(255,255,255,0.12);
+  font-weight: 600; font-size: 40px; letter-spacing: -0.005em;
+  color: #fff;
+}
+.chip .dot { width: 18px; height: 18px; border-radius: 50%; }
+.chip .sep { opacity: .45; }
+.chip.plus {
+  background: linear-gradient(100deg, rgba(52,199,89,.24), rgba(0,122,255,.30));
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.20), inset 0 1.5px 0 rgba(255,255,255,0.18);
+}
+
+h1 {
+  margin-top: 54px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 158px;
+  line-height: 0.95;
+  letter-spacing: -0.048em;
+  color: #fff;
+}
+h1 .g { color: var(--green-hi); }
+h1 .b { color: var(--blue-hi); }
+h1 .gb {
+  background: linear-gradient(90deg, var(--green-hi) 5%, var(--blue-hi) 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub {
+  margin-top: 40px;
+  font-size: 50px; line-height: 1.28; font-weight: 450;
+  letter-spacing: -0.014em;
+  color: var(--grey);
+  max-width: 1080px;
+  text-wrap: balance;
+}
+.sub b { color: #fff; font-weight: 600; }
+
+/* ---------- Device: frameless screen, rim-lit edge, correct iPhone corner radius ---------- */
+.screen {
+  position: absolute;
+  aspect-ratio: 1320 / 2868;
+  border-radius: 12.5% / 5.753%;   /* 12.5% of width on both axes */
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 1.5px rgba(255,255,255,0.10),
+    0 60px 110px -30px rgba(0,0,0,0.9),
+    0 140px 220px -60px rgba(0,0,0,0.75);
+}
+.screen img { display: block; width: 100%; height: 100%; }
+.screen::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(168deg,
+    rgba(255,255,255,0.70) 0%,
+    rgba(255,255,255,0.22) 12%,
+    rgba(255,255,255,0.07) 40%,
+    rgba(255,255,255,0.06) 82%,
+    rgba(255,255,255,0.22) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.screen.light {
+  box-shadow:
+    0 0 0 1.5px rgba(255,255,255,0.35),
+    0 60px 110px -30px rgba(0,0,0,0.9),
+    0 140px 220px -60px rgba(0,0,0,0.75);
+}
+
+/* ---------- Callout: real pixels cropped from a capture (sized by base.js) ---------- */
+.crop {
+  position: absolute;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 1.5px rgba(255,255,255,0.12),
+    0 50px 90px -20px rgba(0,0,0,0.8),
+    0 12px 30px rgba(0,0,0,0.45);
+}
+.crop.rim::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.05) 80%, rgba(255,255,255,0.16));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Giant thin numerals, echoing the app's entry screen ---------- */
+.num {
+  position: absolute;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 170;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+.num small { font-size: 0.4em; letter-spacing: -0.02em; font-weight: 300; margin-left: 0.05em; }
+.num.green { color: var(--green-hi); text-shadow: 0 0 90px rgba(52,199,89,.5); }
+.num.blue  { color: var(--blue-hi);  text-shadow: 0 0 90px rgba(0,122,255,.6); }
+
+/* ---------- Step pills ---------- */
+.step {
+  position: absolute;
+  display: inline-flex; align-items: center; gap: 20px;
+  height: 92px; padding: 0 38px 0 14px;
+  border-radius: 999px;
+  background: rgba(20,20,24,0.72);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.14), 0 20px 50px rgba(0,0,0,.5);
+  font-weight: 600; font-size: 42px; letter-spacing: -0.01em; color: #fff;
+  white-space: nowrap;
+}
+.step b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 66px; height: 66px; border-radius: 50%;
+  font-size: 38px; font-weight: 700;
+}
+.step.green b { background: var(--green); color: #04210c; }
+.step.blue b  { background: var(--blue); color: #fff; }
+
+/* ---------- Touch hint: a soft fingertip with a blurred motion streak above it (an upward
+   swipe). Deliberately no chevron, track or knob, so it reads as a touch, not as app UI. ---------- */
+.touch {
+  position: absolute; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.42) 0, rgba(255,255,255,.18) 70%);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 0 60px rgba(255,255,255,.4);
+}
+.touch::before {
+  content: ''; position: absolute; left: 22px; bottom: 55px; width: 66px; height: 230px;
+  border-radius: 33px;
+  background: linear-gradient(to top, rgba(255,255,255,.34), rgba(255,255,255,0));
+  filter: blur(8px);
+}

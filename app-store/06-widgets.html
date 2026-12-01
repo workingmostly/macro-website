@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>06 Widgets</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .w { box-shadow: 0 0 0 1.5px rgba(255,255,255,.2), 0 40px 90px -20px rgba(0,0,0,.85), 0 30px 120px rgba(0,122,255,.25); }
+</style></head>
+<body><div id="stage">
+  <div class="aura" style="left:-300px; top:800px;  width:1100px; height:1300px; background:var(--green);  opacity:.32"></div>
+  <div class="aura" style="left:400px;  top:900px;  width:1200px; height:1500px; background:var(--blue);   opacity:.55"></div>
+  <div class="aura" style="left:-100px; top:2000px; width:1500px; height:900px;  background:#5e5ce6;      opacity:.35"></div>
+  <div class="sheen"></div>
+
+  <div class="head">
+    <span class="chip plus">Macro+<span class="sep">·</span>Widgets</span>
+    <h1>What’s left,<br><span class="b">at&nbsp;a&nbsp;glance.</span></h1>
+    <p class="sub">Home&nbsp;Screen and Lock&nbsp;Screen widgets, with&nbsp;Macro+.</p>
+  </div>
+
+  <!-- All four are real widget previews from widgets.png (native pixels noted). -->
+  <!-- Small ring widget: 122..636 x 525..1040 -->
+  <div class="crop w" data-src="assets/screens/widgets.png" data-box="123 526 512 513" data-s="1.055" data-r="62"
+       style="left:100px; top:890px;"></div>
+  <!-- Small bars widget: 685..1198 x 525..1040 -->
+  <div class="crop w" data-src="assets/screens/widgets.png" data-box="686 526 512 513" data-s="1.055" data-r="62"
+       style="left:680px; top:890px;"></div>
+  <!-- Medium two-ring widget with add button: 112..1210 x 1087..1598 -->
+  <div class="crop w" data-src="assets/screens/widgets.png" data-box="113 1088 1096 509" data-s="1.0219" data-r="62"
+       style="left:100px; top:1521px;"></div>
+  <!-- Lock Screen preview, clock and summary line only: 230..1090 x 1846..2240 (inside the
+       preview's navy card, which is 60..1260 x 1828..2520). The round Lock Screen widget below
+       it is left out: its "445" runs into its own ring at this size. -->
+  <div class="crop w" data-src="assets/screens/widgets.png" data-box="230 1846 860 394" data-s="1.3023" data-r="52"
+       style="left:100px; top:2131px;"></div>
+</div>
+<script src="base.js"></script>
+</body></html>

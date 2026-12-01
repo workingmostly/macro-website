@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>08 Privacy</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .nos { position: absolute; left: 100px; right: 100px; top: 890px; }
+  .no {
+    display: flex; align-items: center; gap: 40px;
+    height: 300px;
+    border-top: 1.5px solid rgba(255,255,255,.12);
+    font-family: 'Inter Tight', sans-serif; font-weight: 600;
+    font-size: 118px; letter-spacing: -0.04em; color: #fff;
+  }
+  .no:last-child { border-bottom: 1.5px solid rgba(255,255,255,.12); }
+  .no i {
+    flex: none; position: relative; width: 96px; height: 96px; border-radius: 50%;
+    background: rgba(52,199,89,.16); box-shadow: inset 0 0 0 3px var(--green), 0 0 40px rgba(52,199,89,.35);
+  }
+  .no i::after {   /* tick */
+    content: ''; position: absolute; left: 30px; top: 22px; width: 24px; height: 42px;
+    border-right: 9px solid var(--green-hi); border-bottom: 9px solid var(--green-hi);
+    border-radius: 2px; transform: rotate(42deg);
+  }
+  .sign {
+    position: absolute; left: 100px; right: 100px; bottom: 290px;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .sign img { width: 200px; height: 232px; border-radius: 22.5%;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,.16), 0 30px 80px rgba(0,0,0,.7), 0 0 120px rgba(52,199,89,.25); }
+  .sign b { display: block; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+  .sign span { display: block; margin-top: 16px; font-size: 44px; font-weight: 450; letter-spacing: -0.012em; color: var(--grey); }
+</style></head>
+<body><div id="stage">
+  <div class="aura" style="left:-300px; top:900px;  width:1300px; height:1300px; background:var(--green); opacity:.36"></div>
+  <div class="aura" style="left:500px;  top:1900px; width:1100px; height:1100px; background:var(--blue);  opacity:.35"></div>
+  <div class="sheen"></div>
+
+  <div class="head">
+    <span class="chip"><span class="dot" style="background:var(--green)"></span>Privacy</span>
+    <h1>Your food is your <span class="g">business.</span></h1>
+    <p class="sub">Your meals stay on your iPhone, and in your own iCloud if you&nbsp;sync.</p>
+  </div>
+
+  <div class="nos">
+    <div class="no"><i></i>No account</div>
+    <div class="no"><i></i>No ads</div>
+    <div class="no"><i></i>No server</div>
+    <div class="no"><i></i>No trackers</div>
+  </div>
+
+  <div class="sign">
+    <img src="assets/icons/AppIcon-1024.png" alt="">
+    <div><b>Macro</b><span>Food tracking, without the fixation.</span></div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

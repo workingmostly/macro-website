@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>02 Two drags</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .p1 { left: 100px; top: 820px;  width: 620px; }
+  .p2 { left: 600px; top: 1400px; width: 620px; }
+  .n1 { left: 772px; top: 890px;  font-size: 290px; }
+  .n2 { left: 90px;  top: 2290px; font-size: 330px; }
+  .s1 { left: 780px; top: 1170px; }
+  .s2 { left: 100px; top: 2650px; }
+</style></head>
+<body><div id="stage">
+  <div class="aura" style="left:-300px; top:700px;  width:1100px; height:1400px; background:var(--green); opacity:.45"></div>
+  <div class="aura" style="left:520px;  top:1500px; width:1100px; height:1500px; background:var(--blue);  opacity:.6"></div>
+  <div class="sheen"></div>
+
+  <div class="head">
+    <span class="chip"><span class="dot" style="background:var(--green)"></span>Logging</span>
+    <h1>Log a meal in <span class="gb">two&nbsp;drags.</span></h1>
+    <p class="sub">No barcodes, no searching, no&nbsp;photos.</p>
+  </div>
+
+  <div class="num green n1">730</div>
+  <div class="step green s1"><b>1</b>Calories</div>
+
+  <div class="screen p1"><img src="assets/screens/dark-entry-calories.png" alt=""></div>
+  <!-- Fingertip only (no drawn track), so it reads as a touch rather than a control -->
+  <div class="touch" style="left:355px; top:1821px;"></div>
+
+  <div class="screen p2"><img src="assets/screens/dark-entry-protein.png" alt=""></div>
+  <div class="touch" style="left:855px; top:2374px;"></div>
+
+  <div class="num blue n2">74<small>g</small></div>
+  <div class="step blue s2"><b>2</b>Protein</div>
+</div>
+<script src="base.js"></script>
+</body></html>

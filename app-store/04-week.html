@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>04 Week</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  .phone { left: 240px; top: 845px; width: 840px; }
+  .wk { box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 120px rgba(52,199,89,.35), 0 40px 80px -10px rgba(0,0,0,.8); }
+</style></head>
+<body><div id="stage">
+  <div class="aura" style="left:-200px; top:850px;  width:1700px; height:1300px; background:var(--green); opacity:.5"></div>
+  <div class="aura" style="left:300px;  top:2100px; width:1100px; height:900px;  background:#30d158; opacity:.18"></div>
+  <div class="sheen"></div>
+
+  <div class="head">
+    <span class="chip"><span class="dot" style="background:var(--green)"></span>Summary</span>
+    <h1>Your week, <span class="g">ticked&nbsp;off.</span></h1>
+    <p class="sub">See how many days hit both&nbsp;goals.</p>
+  </div>
+
+  <div class="screen phone"><img src="assets/screens/dark-summary.png" alt=""></div>
+  <!-- Week card from dark-summary.png, native 48..1272 x 458..918, lifted at about 1.16x its
+       on-screen size, centred on the screen and balanced about 20px clear of the date above
+       and the Calories/Protein labels below. -->
+  <div class="crop rim wk" data-src="assets/screens/dark-summary.png" data-box="48 458 1224 460" data-s="0.74" data-r="76"
+       style="left:207px; top:1124px;"></div>
+</div>
+<script src="base.js"></script>
+</body></html>
