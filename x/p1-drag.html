@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="700x800">
+<title>Post 1: two drags</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* The left-hand image of a three-image post: X shows it at about 7:8, so it is designed at
+     700 x 800. Brand and headline on top, the calories step mid-drag below, running off the
+     bottom. Kept clear of the edges in case a client crops it a little tighter. */
+  :root { --W: 700px; --H: 800px; }
+  .top { position: absolute; z-index: 3; left: 56px; right: 56px; top: 46px; }
+  .top .brand { position: static; }
+  .top h1 { margin-top: 30px; font-size: 72px; }
+  .top .brand .where { font-size: 26px; }
+  #ph { --w: 380px; left: 160px; top: 296px; height: 504px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-260px; top:300px; width:760px; height:900px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:120px;  top:300px; width:700px; height:900px; --c:var(--blue); opacity:.18"></div>
+
+  <div class="top">
+    <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">Coming soon to the App Store</span></div>
+    <h1>Two drags and<br>you’re&nbsp;done.</h1>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/entry-calories-mid.png" alt=""><div class="island"></div>
+        <div class="drag" style="left:85%; top:calc(var(--px) * 789)"><div class="trail"></div><div class="tip"></div><svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="rgba(10,10,10,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

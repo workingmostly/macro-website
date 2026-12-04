@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>cA 3: voice</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  #stage { background: #f2f2f7; }  /* Today's own background */
+  h1 { position: absolute; left: 60px; top: 58px; margin: 0; font-size: 104px; line-height: .98; letter-spacing: -0.045em; }
+  .bubble { right: 60px; top: 318px; padding: 22px 34px 26px; border-radius: 44px 44px 12px 44px;
+    font-size: 46px; line-height: 1.2; letter-spacing: -0.02em; white-space: normal; text-align: left; }
+  .crop.pill { left: 60px; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 24px 44px -20px rgba(0,98,224,.55), 0 6px 14px -8px rgba(0,0,0,.18); }
+  .note { position: absolute; left: 60px; bottom: 58px; font-size: 40px; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); }
+</style></head>
+<body><div id="stage">
+  <h1>Or just say<br>what you ate.</h1>
+  <div class="bubble">“Egg on toast<br>and a flat white”</div>
+  <div class="crop pill" data-src="../app-store/assets/voice/h07.png" data-box="40 2531 1240 175" data-s="0.4839" data-r="999" style="top:520px"></div>
+  <div class="crop pill" data-src="../app-store/assets/screens/voice-logged.png" data-box="62 2534 1196 169" data-s="0.5017" data-r="999" style="top:640px"></div>
+  <div class="note">Needs iOS&nbsp;26</div>
+</div>
+<script src="base.js"></script>
+</body></html>

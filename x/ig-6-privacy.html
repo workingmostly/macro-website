@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 6: privacy</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* The closer: the site's Privacy section (src/components/sections/Privacy.astro) and the X card
+     still-3, at 3:4, leaning on where things happen: on the iPhone, not in a data centre. */
+  .priv { left: 53px; right: 53px; top: 346px; padding: 20px; box-shadow: 0 40px 80px -48px rgba(0,60,140,.35); }
+  .nos { display: grid; gap: 11px; }
+  .no { display: flex; align-items: center; gap: 18px; height: 76px; padding: 0 24px; border-radius: 22px;
+        background: rgba(255,255,255,.8); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  .no i { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--blue); }
+  .no i svg { position: absolute; inset: 0; margin: auto; }
+  .get { position: absolute; z-index: 3; left: 53px; right: 53px; bottom: 56px; display: flex; align-items: center; gap: 30px; }
+  .get img { height: 76px; display: block; }   /* Apple's badge, unaltered; clear space > a quarter of its height */
+  .get span { font-size: 26px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-160px; top:200px; width:720px; height:900px; --c:var(--blue); opacity:.30"></div>
+  <div class="blob" style="left:260px;  top:340px; width:700px; height:900px; --c:var(--green); opacity:.22"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--blue)">Privacy</p>
+    <h1>Your food is<br>your&nbsp;business.</h1>
+    <p class="sub">Estimates run on your iPhone, not in a data&nbsp;centre.</p>
+  </div>
+
+  <div class="card blue priv"><div class="nos">
+    <div class="no"><i><svg width="19" height="19" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No server, no account</div>
+    <div class="no"><i><svg width="19" height="19" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No ads, trackers or analytics</div>
+    <div class="no"><i><svg width="19" height="19" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Meals kept on your iPhone</div>
+    <div class="no"><i><svg width="19" height="19" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Synced only to your own iCloud</div>
+  </div></div>
+
+  <div class="get"><img src="assets/app-store-badge.svg" alt="Download on the App Store"><span>usemacro.app</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

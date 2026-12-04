@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Launch post, card 3: privacy</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="still.css">
+<style>
+  /* 05-privacy at 4:5: the site's Privacy list (src/components/sections/Privacy.astro), then the sign-off. */
+  .priv { left: 56px; right: 56px; top: 322px; padding: 28px;
+    box-shadow: 0 40px 80px -48px rgba(0,60,140,.35); }
+  .nos { display: grid; gap: 12px; }
+  .no { display: flex; align-items: center; gap: 22px; height: 82px; padding: 0 26px; border-radius: 26px;
+    background: rgba(255,255,255,.8); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .no i { flex: none; position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); }
+  .no i svg { position: absolute; inset: 0; margin: auto; }
+  .lock { position: absolute; left: 56px; bottom: 56px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-160px; top:160px; width:720px; height:900px; --c:var(--blue); opacity:.30"></div>
+  <div class="blob" style="left:260px;  top:300px; width:700px; height:900px; --c:var(--green); opacity:.22"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--blue)">Privacy</p>
+    <h1>Your food is<br><span class="m">your&nbsp;business.</span></h1>
+  </div>
+
+  <div class="card blue priv"><div class="nos">
+    <div class="no"><i><svg width="22" height="22" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No account</div>
+    <div class="no"><i><svg width="22" height="22" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No server</div>
+    <div class="no"><i><svg width="22" height="22" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No ads</div>
+    <div class="no"><i><svg width="22" height="22" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No trackers or analytics</div>
+  </div></div>
+
+  <div class="lock"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">Coming soon to the App&nbsp;Store</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

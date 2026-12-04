@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>cA 1: calories</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  /* The card is the calories step's own tint (#e3f7e8, sampled), so the real crop sits in it seamlessly. */
+  #stage { background: #e3f7e8; }
+  h1 { position: absolute; left: 60px; top: 58px; margin: 0; font-size: 104px; line-height: .98; letter-spacing: -0.045em; }
+  /* Label + numeral, real pixels at 1:1: native x 313..1033 (centred on the numeral), y 1110..1580 */
+  .num { left: 0; top: 282px; box-shadow: none; }
+  .brand { left: 60px; bottom: 58px; gap: 18px; font-size: 46px; }
+  .brand img { width: 68px; height: 68px; }
+</style></head>
+<body><div id="stage">
+  <h1>Log a meal<br>in two drags.</h1>
+  <div class="crop num" data-src="../app-store/assets/screens/entry-calories-mid.png" data-box="313 1110 720 470" data-s="1"></div>
+  <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro</div>
+</div>
+<script src="base.js"></script>
+</body></html>

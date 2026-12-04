@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Carousel B, card 2: 1 sentence</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  .top { position: absolute; left: 56px; top: 66px; font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 40px; letter-spacing: -0.01em; color: var(--blue); }
+  .num { position: absolute; left: 24px; top: 100px; font-family: 'Inter', sans-serif; font-weight: 150;
+    font-size: 520px; line-height: 1; letter-spacing: -0.04em; }
+  .word { position: absolute; left: 52px; top: 562px; font-family: 'Inter Tight', sans-serif; font-weight: 600;
+    font-size: 118px; line-height: 1; letter-spacing: -0.045em; }
+  .bubble { left: auto; right: 56px; top: 290px; width: auto; white-space: normal;
+    font-size: 42px; line-height: 1.22; font-weight: 500; letter-spacing: -0.02em; padding: 26px 30px 28px;
+    border-radius: 40px 40px 12px 40px; background: var(--surface); box-shadow: none; }
+  .crop { box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 24px 44px -20px rgba(0,98,224,.55); }
+</style></head>
+<body><div id="stage">
+  <div class="top">Voice · needs iOS 26</div>
+  <div class="num">1</div>
+  <div class="word">sentence.</div>
+  <div class="bubble">“Egg on toast<br>and a flat white”</div>
+  <!-- Logged banner, real pixels: voice-logged.png, native 62..1258 x 2534..2703 -->
+  <div class="crop" data-src="../app-store/assets/screens/voice-logged.png" data-box="62 2534 1196 169" data-s="0.508" data-r="999"
+       style="left:56px; top:744px;"></div>
+</div>
+<script src="base.js"></script>
+</body></html>

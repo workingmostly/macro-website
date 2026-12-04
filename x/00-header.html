@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="1500x500">
+<title>00 Header</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* X profile header, 1500 x 500 (rendered 3000 x 1000). X puts the round profile photo over the
+     bottom left (about x 20-230, y 330-500) and some phones crop ~60px top and bottom, so everything
+     that matters sits inside x 300-1460, y 70-430 and the bottom left stays empty. */
+  :root { --W: 1500px; --H: 500px; }
+
+  .mark {
+    position: absolute; z-index: 3;
+    left: 320px; top: 70px; bottom: 70px; width: 420px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .word {
+    display: flex; align-items: center; gap: 22px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600; font-size: 66px; letter-spacing: -0.04em; line-height: 1;
+  }
+  .word img { width: 80px; height: 80px; border-radius: 22.5%; box-shadow: 0 12px 24px -10px rgba(0,0,0,.45); }
+  .line {
+    margin-top: 30px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600; font-size: 46px; line-height: 1.02; letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .line .m { color: var(--faint); }
+  .for {
+    margin-top: 18px;
+    font-size: 20px; font-weight: 500; letter-spacing: -0.005em;
+    color: var(--muted);
+  }
+
+  /* Three phones rising from the bottom edge: Summary and the calories step behind, Today in front */
+  #pl { --w: 290px; left: 750px;  top: 150px; height: 350px; z-index: 1; }
+  #pc { --w: 320px; left: 935px;  top: 82px;  height: 418px; z-index: 2; }
+  #pr { --w: 290px; left: 1190px; top: 150px; height: 350px; z-index: 1; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:620px;  top:120px; width:700px; height:800px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:1060px; top:80px;  width:760px; height:820px; --c:var(--blue); opacity:.36"></div>
+  <div class="blob" style="left:120px;  top:-260px; width:640px; height:560px; --c:var(--green); opacity:.16"></div>
+
+  <div class="mark">
+    <div class="word"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro</div>
+    <p class="line">Food tracking,<br><span class="m">without the&nbsp;fixation.</span></p>
+    <p class="for">For iPhone</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="pl">
+      <div class="scr"><img src="../app-store/assets/screens/summary-after-dinner.png" alt=""><div class="island"></div></div>
+    </div>
+    <div class="device run" id="pr">
+      <div class="scr"><img src="../app-store/assets/screens/entry-calories-mid.png" alt=""><div class="island"></div></div>
+    </div>
+    <div class="device run" id="pc">
+      <div class="scr"><img src="../app-store/assets/screens/today-expanded.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

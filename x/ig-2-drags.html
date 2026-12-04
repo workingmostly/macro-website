@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 2: two drags</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* video-1 at 3:4: the same drag scene (still-anim.js), a bigger phone and the site's how-it-works copy */
+  #ph { --w: 470px; left: 125px; top: 338px; height: 622px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-120px; top:253px; width:700px; height:900px; --c:var(--green); opacity:.42"></div>
+  <div class="blob" style="left:260px;  top:233px; width:700px; height:900px; --c:var(--blue); opacity:.26"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--green)">How it works</p>
+    <h1>Two drags and<br>you’re&nbsp;done.</h1>
+    <p class="sub">Drag up for calories, then again for protein.<br>Macro works out the&nbsp;rest.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/entry-calories-mid.png" alt=""><div class="island"></div>
+        <div class="drag" style="left:85%; top:calc(var(--px) * 789)"><div class="trail"></div><div class="tip"></div><svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="rgba(10,10,10,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script src="still-anim.js"></script>
+<script>
+  // ./video.sh ig-2-drags records png/ig-2-drags.mp4; ?t=2 shows any moment as a still
+  window.Anim = StillAnim.drag;
+  Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+/* Concept C, "Continuous": three 720 x 900 cards (4:5) cut from one 2160 x 900 panorama.
+   One fill level runs across the strip like the app's entry screens: white above, tint below.
+   Card 1 shows the two drags as two fills side by side (green calories, blue protein), and the
+   blue one carries straight on across the seam into card 2 (voice), then card 3 (privacy).
+   Each cC-N.html shows its slice: #pano is offset by -720px * (N - 1). Built by cC.js. */
+
+:root { --W: 720px; --H: 900px; --gtint: #e3f7e8; --btint: #dbeeff; --lvl: 448px; --lvl1: 532px; }
+
+#pano { position: absolute; top: 0; width: 2160px; height: 900px; background: #fff; }
+
+/* The fills. A 3px accent line on the top edge, like the app's fill edge. */
+.fill { position: absolute; bottom: 0; }
+.fill.g { background: var(--gtint); box-shadow: inset 0 3px 0 var(--green); }
+.fill.b { background: var(--btint); box-shadow: inset 0 3px 0 var(--blue); }
+.fill.n { background: var(--night); box-shadow: inset 0 3px 0 #2c2c2e; }
+
+/* Top row of each card: brand on card 1, an eyebrow on 2 and 3 (same height, same baseline) */
+.top { position: absolute; top: 60px; height: 64px; display: flex; align-items: center; gap: 18px; }
+.top img { width: 64px; height: 64px; border-radius: 22.5%; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); }
+.top .name { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 50px; letter-spacing: -0.03em; }
+.top .eye { font-size: 40px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Headlines: one size everywhere */
+.hl {
+  position: absolute; top: 146px;
+  font-family: 'Inter Tight', sans-serif; font-weight: 600;
+  font-size: 100px; line-height: 0.96; letter-spacing: -0.045em; color: var(--ink);
+  white-space: nowrap;
+}
+.hl .m { color: #b0b0b5; }
+
+/* Fingertip on a fill's edge, with the chevron showing the way it's going */
+.tip {
+  position: absolute; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.95), 0 10px 26px rgba(0,0,0,.20), inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.chev { position: absolute; width: 44px; height: 44px; margin-left: -22px; }
+
+/* Big readouts in the fills */
+.lab { position: absolute; font-size: 40px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+.unit { position: absolute; font-size: 40px; font-weight: 500; color: var(--muted); text-align: center; letter-spacing: -0.01em; }
+.crop.flat { box-shadow: none; }
+
+/* Speech bubble */
+.say {
+  position: absolute; padding: 26px 36px 30px;
+  border-radius: 46px 46px 12px 46px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 26px 54px -22px rgba(0,40,90,.40);
+  font-size: 50px; font-weight: 500; line-height: 1.14; letter-spacing: -0.02em; color: var(--ink);
+}
+
+/* Privacy rows on the night fill */
+.rows { position: absolute; display: grid; gap: 22px; }
+.rows div { display: flex; align-items: center; gap: 22px; color: #fff; font-size: 46px; font-weight: 600; letter-spacing: -0.02em; }
+.rows i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+.rows i svg { width: 26px; height: 26px; }
+.soon { position: absolute; font-size: 40px; font-weight: 500; color: #8e8e93; letter-spacing: -0.01em; line-height: 1.1; display: flex; align-items: center; gap: 24px; }
+.soon img { width: 88px; height: 88px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }

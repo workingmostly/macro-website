@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Macro launch post, card 2</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="post.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  /* Card 2 of 3: its slice of the shared 2160 x 900 panorama built by post.js (see post.css), with
+     voice (hold, say it, let go; Estimating; logged) playing on the phone (phone-anim.js). As a still it shows video time 0; ?t=2.5 shows
+     any other moment. ./video.sh post-2 records it. */
+</style></head>
+<body><div id="stage"><div id="pano" data-card="2"></div></div>
+<script src="post.js"></script>
+<script src="base.js"></script>
+<script src="phone-anim.js"></script>
+<script>
+  window.Anim = MacroAnim.voice;
+  Anim.mount(document.querySelector('#ph2 .scr'), document.getElementById('pano'));
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

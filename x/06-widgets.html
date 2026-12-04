@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>06 Widgets</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* No phone: the real widget previews from widgets.png, laid out as on the App Store shot
+     (two small widgets over the medium one, then the Lock Screen), at data-s 0.52.
+     Native offsets kept; the gap above the Lock Screen piece tightened to match the others (49px native). */
+  /* Mixed-case "Macro+" at the eyebrow's 0.14em tracking reads as spaced-out letters; tighten it. */
+  .eyebrow .np { letter-spacing: 0.04em; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:700px;  top:-40px; width:760px; height:1100px; --c:var(--blue); opacity:.30"></div>
+  <div class="blob" style="left:1080px; top:60px;  width:760px; height:1100px; --c:var(--purple); opacity:.18"></div>
+
+  <div class="copy">
+    <p class="eyebrow" style="color:var(--blue)"><span class="np">Macro+</span> · Widgets</p>
+    <h1>What’s left,<br>at a&nbsp;glance.</h1>
+    <p class="sub">Home Screen and Lock Screen widgets come with&nbsp;Macro+.</p>
+  </div>
+
+  <!-- Origin (native 113, 526) at (930, 56); 1 native px = 0.52 -->
+  <!-- Small ring widget: native 123 526 -->
+  <div class="crop" data-src="../app-store/assets/screens/widgets.png" data-box="123 526 512 513" data-s="0.52" data-r="62"
+       style="left:935.2px; top:56px;"></div>
+  <!-- Small bars widget: native 686 526 -->
+  <div class="crop" data-src="../app-store/assets/screens/widgets.png" data-box="686 526 512 513" data-s="0.52" data-r="62"
+       style="left:1228px; top:56px;"></div>
+  <!-- Medium two-ring widget: native 113 1088 -->
+  <div class="crop" data-src="../app-store/assets/screens/widgets.png" data-box="113 1088 1096 509" data-s="0.52" data-r="62"
+       style="left:930px; top:348.2px;"></div>
+  <!-- Lock Screen preview: native 230 1846, placed 49 native px under the medium widget -->
+  <div class="crop" data-src="../app-store/assets/screens/widgets.png" data-box="230 1846 860 394" data-s="0.52" data-r="52"
+       style="left:990.8px; top:638.4px;"></div>
+
+  <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">On the App Store</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

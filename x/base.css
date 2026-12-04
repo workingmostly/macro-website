@@ -1,0 +1,219 @@
+/* Macro posts for X: the App Store screenshots' system (../app-store/base.css), laid out landscape.
+   Every post is designed at 1600 x 900 CSS px (16:9, shown uncropped in the timeline) and rendered
+   at 2x, so 3200 x 1800. The header (00-header.html) is 1500 x 500, also at 2x.
+   Assets (fonts, app captures, icons) are shared with ../app-store/assets. */
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../app-store/assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../app-store/assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+:root {
+  --ink: #0a0a0a;
+  --muted: #6e6e73;
+  --faint: #a1a1a6;
+  --line: #e5e5ea;
+  --surface: #f2f2f7;
+  --night: #0b0b0c;
+  --blue: #007aff;
+  --green: #34c759;
+  --orange: #ff9500;
+  --red: #ff3b30;
+  --purple: #af52de;
+  --green-tint: #e3f7e8;
+  --blue-tint: #dbecff;
+  --orange-tint: #ffefd9;
+  --W: 1600px;
+  --H: 900px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--W); height: var(--H); overflow: hidden; background: #fff; }
+
+#stage {
+  position: relative;
+  width: var(--W); height: var(--H);
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- The shared layout ----------
+   Copy on the left (.copy), vertically centred in the space above the brand row; the picture
+   on the right half (x >= 860), usually a phone running off the bottom edge. */
+.copy {
+  position: absolute; z-index: 3;
+  left: 96px; top: 0; bottom: 120px; width: 700px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.eyebrow {
+  font-size: 21px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.2;
+}
+.eyebrow .np { text-transform: none; }   /* keeps "iOS" and "Macro+" as written */
+h1 {
+  margin-top: 22px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  font-size: 92px;       /* the same on every post */
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+h1 .m { color: var(--faint); }
+.sub {
+  margin-top: 28px;
+  max-width: 600px;
+  font-size: 29px; line-height: 1.4; letter-spacing: -0.006em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Brand row, bottom left of every post: the app icon, "Macro", and where to get it */
+.brand {
+  position: absolute; z-index: 3; left: 96px; bottom: 64px;
+  display: flex; align-items: center; gap: 16px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600; font-size: 30px; letter-spacing: -0.03em;
+}
+.brand img { width: 52px; height: 52px; border-radius: 22.5%; box-shadow: 0 8px 18px -8px rgba(0,0,0,.45); }
+.brand .where {
+  margin-left: 6px; padding-left: 20px; border-left: 1.5px solid var(--line);
+  font-family: 'Inter', sans-serif; font-weight: 500; font-size: 22px; letter-spacing: -0.005em;
+  color: var(--muted);
+}
+
+/* Soft glow, blur baked into a radial gradient */
+.blob {
+  position: absolute; pointer-events: none;
+  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 72%, transparent) 35%,
+    color-mix(in srgb, var(--c) 30%, transparent) 65%, transparent 100%);
+}
+
+/* Cards, like the site's rounded-card panels (site radius 2.5rem) */
+.card { position: absolute; border-radius: 40px; background: var(--surface); overflow: hidden; isolation: isolate; }
+.card.green  { background: var(--green-tint); }
+.card.blue   { background: var(--blue-tint); }
+.card.orange { background: var(--orange-tint); }
+.card.dark   { background: var(--night); color: #fff; }
+
+/* Callout: real pixels cropped from a capture (sized by base.js) */
+.crop {
+  position: absolute; overflow: hidden; background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 30px 60px -26px rgba(0,0,0,.38), 0 8px 20px -10px rgba(0,0,0,.16);
+}
+
+/* Speech bubble, like the site's voice demo */
+.bubble {
+  position: absolute;
+  padding: 18px 28px 20px;
+  border-radius: 30px 30px 9px 30px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 20px 46px -18px rgba(0,0,0,.35);
+  font-size: 27px; line-height: 1.25; letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+/* A phone that runs off the bottom edge: no bottom bezel or corners to paint past the page.
+   Put it inside .clip (the page's own size) and set its height so it ends at the page bottom. */
+.clip { position: absolute; inset: 0; overflow: hidden; }
+.device.run { padding-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.device.run .scr { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* ---------- iPhone: the site's frame (.phone-device), at any width via --w ----------
+   Captures are 1320 x 2868 px. At 2x render, a phone up to --w: 700px stays sharp. */
+/* ---------- iPhone: the site's frame (.phone-device), at any width via --w ----------
+   Device 417 x 876pt, 12pt black bezel, 68pt outer / 56pt screen radius, 124 x 36pt island
+   11pt from the top, two light rings and a soft drop shadow. */
+.device {
+  --w: 460px;
+  isolation: isolate;
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) * 876 / 417);
+  padding: calc(var(--w) * 12 / 417);
+  border-radius: calc(var(--w) * 68 / 417);
+  background: #0c0c0d;
+  box-shadow:
+    0 0 0 calc(var(--w) * 2 / 417) #d6d6db,
+    0 0 0 calc(var(--w) * 3.5 / 417) #b4b4ba,
+    0 calc(var(--w) * 60 / 417) calc(var(--w) * 90 / 417) calc(var(--w) * -40 / 417) rgba(0,0,0,.35),
+    0 calc(var(--w) * 30 / 417) calc(var(--w) * 50 / 417) calc(var(--w) * -30 / 417) rgba(0,0,0,.25);
+}
+.device .scr {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: calc(var(--w) * 56 / 417);
+  overflow: hidden;
+  background: #f2f2f7;
+}
+.device .scr > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The captures are from an iPhone Pro Max (440pt wide), so the island is sized to its screen:
+   126 x 37pt, 11pt from the top. (Sized to the frame's 417pt it came out too big and too low,
+   crowding the app's step bars just under it.) Screen width = --w x 393/417. */
+.device .island {
+  --sw: calc(var(--w) * 393 / 417);
+  position: absolute; z-index: 5;
+  top: calc(var(--sw) * 11 / 440); left: 50%;
+  width: calc(var(--sw) * 126 / 440); height: calc(var(--sw) * 37 / 440);
+  border-radius: calc(var(--sw) * 18.5 / 440);
+  background: #000;
+  transform: translateX(-50%);
+}
+.device .home {
+  position: absolute; z-index: 5;
+  bottom: calc(var(--w) * 8 / 417); left: 50%;
+  width: calc(var(--w) * 138 / 417); height: calc(var(--w) * 5 / 417);
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+/* The site's .ghost-touch: a 56pt grey fingertip with a white ring */
+.device .touch {
+  position: absolute; z-index: 6;
+  width: calc(var(--w) * 56 / 417); height: calc(var(--w) * 56 / 417);
+  margin: calc(var(--w) * -28 / 417) 0 0 calc(var(--w) * -28 / 417);
+  border-radius: 50%;
+  background: rgba(0,0,0,.14);
+  box-shadow: 0 0 0 calc(var(--w) * 1.5 / 417) rgba(255,255,255,.9), 0 calc(var(--w) * 4 / 417) calc(var(--w) * 14 / 417) rgba(0,0,0,.18);
+}
+/* ---------- A drag in progress: fingertip, the trail it left, and an arrow ----------
+   Put .drag inside a phone's .scr with left/top as % of the screen (the fingertip's centre).
+   Sized from the phone's --w, so it reads the same at any phone size. The trail runs down from
+   the fingertip (where it came from); the chevron above shows which way it's going. */
+.device .drag {
+  --f: calc(var(--w) * 62 / 417);          /* fingertip diameter */
+  position: absolute; z-index: 6; width: 0; height: 0;
+}
+.device .drag .trail {
+  position: absolute; left: calc(var(--f) * -0.36); top: 0;
+  width: calc(var(--f) * 0.72); height: calc(var(--f) * 4.2);
+  border-radius: calc(var(--f) * 0.36);
+  background: linear-gradient(to bottom, rgba(10,10,10,.20), rgba(10,10,10,.07) 55%, rgba(10,10,10,0));
+}
+.device .drag .tip {
+  position: absolute; left: calc(var(--f) * -0.5); top: calc(var(--f) * -0.5);
+  width: var(--f); height: var(--f); border-radius: 50%;
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 0 0 calc(var(--w) * 2 / 417) rgba(255,255,255,.95),
+              0 calc(var(--w) * 6 / 417) calc(var(--w) * 18 / 417) rgba(0,0,0,.22),
+              inset 0 0 0 calc(var(--w) * 1 / 417) rgba(0,0,0,.06);
+  backdrop-filter: blur(2px);
+}
+.device .drag .arrow {
+  position: absolute; left: calc(var(--f) * -0.32); top: calc(var(--f) * -1.55);
+  width: calc(var(--f) * 0.64); height: calc(var(--f) * 0.64);
+}
+
+/* Inside a .run phone the screen is cut short, so a % top no longer matches the capture.
+   Place things on the screen by capture pixels instead: top: calc(var(--px) * <native y>). */
+.device .scr { --px: calc(var(--w) * 393 / 417 / 1320); }

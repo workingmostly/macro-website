@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>02 Drag</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Reference post for the shared layout: copy left, one phone right running off the bottom.
+     The calories step mid-drag (580 kcal), fingertip on the fill's edge (native y 789 of 2868). */
+  #ph { --w: 500px; left: 960px; top: 96px; height: 804px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:700px;  top:80px; width:760px; height:1100px; --c:var(--green); opacity:.42"></div>
+  <div class="blob" style="left:1080px; top:40px; width:760px; height:1100px; --c:var(--blue); opacity:.26"></div>
+
+  <div class="copy">
+    <p class="eyebrow" style="color:var(--green)">How it works</p>
+    <h1>Log a meal<br>in two&nbsp;drags.</h1>
+    <p class="sub">Drag up for calories, then again for protein. No barcodes, no food database.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/entry-calories-mid.png" alt=""><div class="island"></div>
+        <div class="drag" style="left:85%; top:calc(var(--px) * 789)"><div class="trail"></div><div class="tip"></div><svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="rgba(10,10,10,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">On the App Store</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

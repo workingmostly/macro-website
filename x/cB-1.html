@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Carousel B, card 1: 2 drags</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  /* Concept B, "Big numbers": one huge thin numeral (the app's own entry-screen type), the word
+     it counts, and one real piece of the app. Shared grid (all three cards): 56px margins, top row at y 56, a 520px weight-150
+     numeral (glyph optically on x 56), the word under it at 118px, real UI in the right column
+     (x 402-664, y 184-558), and a 44px muted line or the logged banner from y 742. */
+  .top { position: absolute; left: 56px; top: 56px; display: flex; align-items: center; gap: 18px;
+    font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 50px; letter-spacing: -0.03em; }
+  .top img { width: 72px; height: 72px; border-radius: 22.5%; box-shadow: 0 8px 18px -8px rgba(0,0,0,.45); }
+  .num { position: absolute; left: 11px; top: 100px; font-family: 'Inter', sans-serif; font-weight: 150;
+    font-size: 520px; line-height: 1; letter-spacing: -0.04em; font-feature-settings: 'tnum' 0; }
+  .word { position: absolute; left: 52px; top: 562px; font-family: 'Inter Tight', sans-serif; font-weight: 600;
+    font-size: 118px; line-height: 1; letter-spacing: -0.045em; }
+  .sub { position: absolute; left: 56px; right: 56px; top: 742px; margin: 0; max-width: none;
+    font-size: 44px; line-height: 1.2; letter-spacing: -0.015em; color: var(--muted); }
+  .crop { border-radius: 30px; }
+  .tile { box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 24px 44px -24px rgba(0,0,0,.30); }
+</style></head>
+<body><div id="stage">
+  <div class="top"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro</div>
+
+  <div class="num">2</div>
+  <div class="word">drags.</div>
+
+  <!-- The two steps, real pixels: calories (entry-calories-mid.png) then protein (entry-protein-74.png) -->
+  <div class="crop tile" data-src="../app-store/assets/screens/entry-calories-mid.png" data-box="250 1080 820 560" data-s="0.32" data-r="90"
+       style="left:402px; top:184px;"></div>
+  <div class="crop tile" data-src="assets/entry-protein-74.png" data-box="250 1080 820 560" data-s="0.32" data-r="90"
+       style="left:402px; top:379px;"></div>
+
+  <p class="sub">Calories, then protein. Done.</p>
+</div>
+<script src="base.js"></script>
+</body></html>

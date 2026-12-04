@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 1: cover</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* The only slide with the icon and the name. Centred, so it reads as a grid tile (about 0.12x). */
+  .top { position: absolute; z-index: 3; left: 0; right: 0; top: 64px; text-align: center; }
+  .top .icon { display: block; margin: 0 auto; width: 112px; height: 112px; border-radius: 22.5%;
+             box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); }
+  .top h1 { margin-top: 18px; font-size: 104px; line-height: 0.95; letter-spacing: -0.05em; }
+  .top .tag { margin-top: 14px; font-size: 31px; font-weight: 500; letter-spacing: -0.015em; color: #48484a; }
+  /* Apple's badge, as supplied (developer.apple.com/app-store/marketing/guidelines): black, unaltered,
+     secondary to the name, at least 40px on screen, clear space a quarter of its height */
+  .top .badge { display: block; margin: 24px auto 0; height: 70px; }
+  #ph { --w: 480px; left: 120px; top: 478px; height: 482px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-170px; top:333px; width:700px; height:900px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:190px;  top:313px; width:700px; height:900px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="top">
+    <img class="icon" src="../app-store/assets/icons/AppIcon-1024.png" alt="">
+    <h1>Macro</h1>
+    <p class="tag">Food tracking, without the&nbsp;fixation.</p>
+    <img class="badge" src="assets/app-store-badge.svg" alt="Download on the App Store">
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/today-expanded.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

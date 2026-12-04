@@ -1,0 +1,17 @@
+/* The launch post's three stills (still-1.html to still-3.html): the thread images' look (base.css:
+   white, a soft two-colour glow, Inter Tight headline, the real app in the site's phone frame) laid
+   out at 4:5, which X's carousel shows whole on every client. Designed at 720 x 900, rendered at 2x.
+   On an iPhone a card shows at about 197 x 246 pt (0.27x), so type is big and there's no small print. */
+:root { --W: 720px; --H: 900px; }
+.head { position: absolute; z-index: 3; left: 56px; right: 56px; top: 50px; }
+.head .eyebrow { font-size: 28px; letter-spacing: 0.12em; }
+.head h1 { margin-top: 18px; font-size: 86px; line-height: 0.97; letter-spacing: -0.045em; }
+.head h1 .m { color: inherit; }   /* all black, as in the 16:9 originals */
+.lock { display: flex; align-items: center; gap: 16px;
+  font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.03em; }
+.lock img { width: 54px; height: 54px; border-radius: 22.5%; box-shadow: 0 8px 18px -8px rgba(0,0,0,.45); }
+.lock .where { margin-left: 4px; padding-left: 18px; border-left: 1.5px solid var(--line);
+  font-family: 'Inter', sans-serif; font-weight: 500; font-size: 27px; letter-spacing: -0.01em; color: #48484a;
+  border-left-color: rgba(10,10,10,.16); }
+.bubble { font-size: 31px; padding: 18px 30px 21px; }
+.crop.pill { box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 26px 50px -22px rgba(0,98,224,.55), 0 8px 18px -10px rgba(0,0,0,.18); }

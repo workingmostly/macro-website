@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>01 Launch</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Launch post, first of the thread: two phones running off the bottom.
+     Back: the week Summary, higher and to the left, its right half under the front phone.
+     Front: Today with the totals card open.
+     The back phone's top (104) keeps its Log/Summary tab bar (native y 2520) just below the page. */
+  #back  { --w: 440px; left: 860px;  top: 104px; height: 796px; }
+  #front { --w: 440px; left: 1060px; top: 236px; height: 664px; z-index: 2; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:660px;  top:60px; width:780px; height:1100px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:1080px; top:20px; width:780px; height:1100px; --c:var(--blue); opacity:.28"></div>
+
+  <div class="copy">
+    <p class="eyebrow" style="color:var(--green)">Out now for <span class="np">iPhone</span></p>
+    <h1>Food tracking,<br>without the<br>fixation.</h1>
+    <p class="sub">Calories and protein, in two drags or a&nbsp;sentence.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="back">
+      <div class="scr"><img src="../app-store/assets/screens/summary-after-dinner.png" alt=""><div class="island"></div></div>
+    </div>
+    <div class="device run" id="front">
+      <div class="scr"><img src="../app-store/assets/screens/today-expanded.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+
+  <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">On the App Store</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

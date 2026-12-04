@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Instagram launch post, slide 1: cover</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="still.css">
+<style>
+  /* The Instagram cover. The profile grid shows it as a 3:4 tile (the middle 675 x 900 of this
+     720 x 900 card, about 22px off each side) at roughly a third of the phone's width, so it is
+     centred, with one big name and the real app below. Today after dinner is logged: the end of
+     the drag video on slide 2. */
+  .top { position: absolute; z-index: 3; left: 0; right: 0; top: 64px; text-align: center; }
+  .top img { width: 112px; height: 112px; border-radius: 22.5%; box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); }
+  .top h1 { margin-top: 22px; font-size: 104px; line-height: 0.95; letter-spacing: -0.05em; }
+  .top p { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 31px; font-weight: 500;
+           letter-spacing: -0.015em; color: #48484a; }
+  #ph { --w: 470px; left: 125px; top: 418px; height: 482px; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-170px; top:260px; width:700px; height:900px; --c:var(--green); opacity:.40"></div>
+  <div class="blob" style="left:190px;  top:240px; width:700px; height:900px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="top">
+    <img src="../app-store/assets/icons/AppIcon-1024.png" alt="">
+    <h1>Macro</h1>
+    <p>Food tracking, without the&nbsp;fixation.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="assets/today-dinner-580.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

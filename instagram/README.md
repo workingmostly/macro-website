@@ -48,3 +48,7 @@ Colours are the site's: ink `#0a0a0a`, muted `#6e6e73`, faint `#a1a1a6`, surface
 3. "14 steps." A typical tracker logging one homemade spag bol for four. A progress bar of fourteen segments, on step 3: "Pick the right match". The phone shows a long list of near-identical beef mince results.
 4. "2 steps." The same spag bol in Macro: drag to 500 calories, drag to 35 grams of protein, done. "We do the rest." The phone shows the day with carbs and fat estimated.
 5. The Macro app icon. "Track your food without the faff." Free forever, no ads, no trackers, no account. A "Join the beta" button, link in bio. Below, three iPhones: the day's meals in front, the calories and protein drags tucked behind either side.
+
+## Launch post
+
+The App Store launch carousel (six 3:4 slides: a still cover, three videos and two stills) is in `launch/`, with its own README.

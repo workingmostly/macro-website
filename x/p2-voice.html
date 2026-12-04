@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Post 2: voice</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Today with the meal just added, running off the bottom; stacked above it on x = 1200, in the order
+     they happen: what you say, the Listening bar (h07.png) and the logged banner (voice-logged.png).
+     The sub breaks after "let go." so it sets in two lines (max-width 640 instead of 600). */
+  #ph { --w: 440px; left: 980px; top: 440px; height: 460px; }
+  .sub { max-width: 640px; }
+  .bubble { left: 1200px; transform: translateX(-50%); top: 100px; }
+  .crop.pill { box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 28px 56px -22px rgba(0,98,224,.55), 0 8px 18px -10px rgba(0,0,0,.18); }
+  /* Right-hand image of the three-image post. X shows it at about a sixth of its size, so: no brand
+     (the first image has it), no sub, a bigger headline and eyebrow, copy centred top to bottom. */
+  .copy { bottom: 0; width: 790px; }
+  h1 { font-size: 120px; }
+  .eyebrow { font-size: 30px; letter-spacing: 0.12em; }
+  .eyebrow { color: #8e3bbf !important; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:640px;  top:60px; width:760px; height:1100px; --c:var(--purple); opacity:.24"></div>
+  <div class="blob" style="left:1060px; top:20px; width:760px; height:1100px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="copy">
+    <p class="eyebrow" style="color:var(--purple)">Voice · needs <span class="np">iOS</span>&nbsp;26</p>
+    <h1>Just say<br>what you&nbsp;ate.</h1>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/voice-logged.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+
+  <div class="bubble">“Egg on toast and a flat&nbsp;white”</div>
+  <!-- Listening bar while the + is held: h07.png, native 40..1280 x 2531..2706 -->
+  <div class="crop pill" data-src="../app-store/assets/voice/h07.png" data-box="40 2531 1240 175" data-s="0.46" data-r="999"
+       style="left:915px; top:200px;"></div>
+  <!-- Logged banner: voice-logged.png, native 62..1258 x 2534..2703 -->
+  <div class="crop pill" data-src="../app-store/assets/screens/voice-logged.png" data-box="62 2534 1196 169" data-s="0.46" data-r="999"
+       style="left:925px; top:306px;"></div>
+
+</div>
+<script src="base.js"></script>
+</body></html>

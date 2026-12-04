@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 3: voice</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* video-2 at 3:4: the bottom of Today rising under the bubble. Hold the +, say it, let go. */
+  #ph { --w: 600px; left: 60px; top: calc(920px - 600px * 876 / 417); }
+  .rise { position: absolute; inset: 0;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 432px, #000 540px);
+                  mask-image: linear-gradient(to bottom, transparent 432px, #000 540px); }
+  .bubble { right: 53px; top: 338px; font-size: 26px; }
+  #ph .drag .tip { background: rgba(255,255,255,.22); backdrop-filter: none; }
+</style></head>
+<body><div id="stage" data-after="today-after-wrap.png" data-after-bare="today-after-wrap-bare.png" data-logged="voice-logged-wrap.png" data-words="1.10,1.42,1.70,1.98,2.20">
+  <div class="blob" style="left:-140px; top:240px; width:700px; height:900px; --c:var(--purple); opacity:.24"></div>
+  <div class="blob" style="left:240px;  top:220px; width:700px; height:900px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--purple)">Voice · needs <span class="np">iOS</span>&nbsp;26</p>
+    <h1>Or just say<br>what you&nbsp;ate.</h1>
+    <p class="sub">Hold the +, describe your meal and let go.<br>Macro estimates it on your&nbsp;iPhone.</p>
+  </div>
+
+  <div class="rise">
+    <div class="device" id="ph">
+      <div class="scr"><div class="island"></div><div class="drag"><div class="tip"></div></div></div>
+    </div>
+  </div>
+
+  <div class="bubble">“Double chicken wrap from Nando’s”</div>
+</div>
+<script src="base.js"></script>
+<script src="still-anim.js"></script>
+<script>
+  window.Anim = StillAnim.voice;
+  Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

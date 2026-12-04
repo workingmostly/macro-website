@@ -1,0 +1,67 @@
+/* Macro launch post for X: three 720 x 900 cards (4:5) cut from one 2160 x 900 panorama.
+   Each card is one plain field, with no lines: Apple's light grey behind the phones (a tint would
+   blur into the app's own fills), night for card 3. So the only fill line on card 1 is the one
+   moving inside the phone. Cards 1 and 2 have the same phone in the same place, played by
+   phone-anim.js (the two drags; voice); card 3 is night.
+   Each post-N.html shows its slice: #pano is offset by -720px * (N - 1). Built by post.js. */
+
+:root {
+  --W: 720px; --H: 900px;
+  --phw: 372px;      /* the phone on cards 1 and 2: width, and where its top sits */
+  --pht: 446px;
+  --soft: #8e8e93;   /* second headline line, units, secondary text */
+  --blue: #0088ff;   /* the app's iOS 26 accent, as in the captures (base.css has #007aff) */
+  --rows: 446px;     /* card 3: the ticks, and the sign-off */
+  --soon: 700px;
+}
+
+#pano { position: absolute; top: 0; width: 2160px; height: 900px; background: #fff; }
+#pano .device .island { z-index: 20; }   /* above the rebuilt screen */
+
+/* The colour fields */
+.bg { position: absolute; top: 0; width: 720px; height: 900px; }
+.bg.c1 { left: 0; background: var(--bg1, #f5f5f7); }
+.bg.c2 { left: 720px; background: var(--bg2, #f5f5f7); }
+.bg.c3 { left: 1440px; background: var(--bg3, #161618); }
+.bg-tint { --bg1: #e3f7e8; --bg2: #dbeeff; }
+.bg-soft { --bg1: #eef9f1; --bg2: #ebf4ff; }
+.bg-grey { --bg1: #f2f2f7; --bg2: #f2f2f7; }
+.bg-white { --bg1: #fff; --bg2: #fff; }
+.hl.night { color: #fff; }
+
+/* Top row of each card: brand on card 1, an eyebrow on 2 and 3 (same height, same baseline) */
+.top { position: absolute; top: 60px; height: 64px; display: flex; align-items: center; gap: 18px; }
+.top img, .lock img { width: 64px; height: 64px; border-radius: 22.5%; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); }
+.top .name, .lock .name { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 50px; letter-spacing: -0.03em; }
+.top .eye { font-size: 40px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Headlines: one size everywhere */
+.hl {
+  position: absolute; top: 146px;
+  font-family: 'Inter Tight', sans-serif; font-weight: 600;
+  font-size: 100px; line-height: 0.96; letter-spacing: -0.045em; color: var(--ink);
+  white-space: nowrap;
+}
+.hl .m { color: var(--soft); }
+
+.crop.lift { box-shadow: 0 18px 36px -18px rgba(0,60,140,.45); }
+
+/* Speech bubble */
+.say {
+  position: absolute; padding: 20px 36px 24px;
+  border-radius: 44px 44px 44px 12px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 22px 44px -22px rgba(0,40,90,.40);
+  font-size: 52px; font-weight: 500; line-height: 1.12; letter-spacing: -0.022em; color: var(--ink);
+}
+
+/* Privacy rows on the night fill */
+.rows { position: absolute; display: grid; gap: 12px; }
+.rows div { display: flex; align-items: center; gap: 22px; height: 56px; color: #fff; font-size: 48px; font-weight: 600; letter-spacing: -0.022em; }
+.rows i { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+.rows i svg { width: 26px; height: 26px; }
+
+/* Sign-off: the same lockup as card 1's top row, then availability */
+.lock { display: flex; align-items: center; gap: 18px; color: #fff; }
+.lock img { box-shadow: 0 0 0 1.5px rgba(255,255,255,.14); }
+.soon { position: absolute; }
+.soon .where { margin-top: 12px; font-size: 40px; font-weight: 500; color: var(--soft); letter-spacing: -0.012em; white-space: nowrap; }

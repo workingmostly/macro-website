@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Launch post (video), card 2: voice</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="still.css">
+<style>
+  /* Talking happens at the bottom of Today, so this card shows the bottom of the phone: it rises out
+     of the background under the bubble. Hold the +, say it, let go (still-anim.js, voice). */
+  #ph { --w: 620px; left: 50px; top: calc(872px - 620px * 876 / 417); }
+  .rise { position: absolute; inset: 0;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 370px, #000 500px);
+                  mask-image: linear-gradient(to bottom, transparent 370px, #000 500px); }
+  .bubble { right: 84px; top: 294px; }
+  /* a lighter fingertip, so the + under it still reads as the + being held */
+  #ph .drag .tip { background: rgba(255,255,255,.22); backdrop-filter: none; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-140px; top:200px; width:700px; height:900px; --c:var(--purple); opacity:.24"></div>
+  <div class="blob" style="left:240px;  top:180px; width:700px; height:900px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--purple)">Voice · needs <span class="np">iOS</span>&nbsp;26</p>
+    <h1>Or just say<br><span class="m">what you&nbsp;ate.</span></h1>
+  </div>
+
+  <div class="rise">
+    <div class="device" id="ph">
+      <div class="scr"><div class="island"></div><div class="drag"><div class="tip"></div></div></div>
+    </div>
+  </div>
+
+  <div class="bubble">“A big bowl of spaghetti bolognese”</div>
+</div>
+<script src="base.js"></script>
+<script src="still-anim.js"></script>
+<script>
+  window.Anim = StillAnim.voice;
+  Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

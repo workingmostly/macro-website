@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>04 Week</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* The Summary tab, one phone running off the bottom, as in 02-drag. The week card
+     ("1 of 1 day" and the day ticks, native box 49 459 1223 460) lifted out slightly larger. */
+  #ph { --w: 500px; left: 960px; top: 96px; height: 804px; }
+  .crop.week { z-index: 4; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:700px;  top:80px; width:760px; height:1100px; --c:var(--green); opacity:.42"></div>
+  <div class="blob" style="left:1080px; top:40px; width:760px; height:1100px; --c:var(--green); opacity:.24"></div>
+
+  <div class="copy">
+    <p class="eyebrow" style="color:var(--green)">Summary</p>
+    <h1>Your week,<br>ticked&nbsp;off.</h1>
+    <p class="sub">How many days landed both goals, and what the rest of the week&nbsp;needs.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/summary-after-dinner.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+
+  <div class="crop week" data-src="../app-store/assets/screens/summary-after-dinner.png"
+       data-box="49 459 1223 460" data-r="92" data-over="ph" data-lift="1.2" data-dy="10"></div>
+
+  <div class="brand"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro<span class="where">On the App Store</span></div>
+</div>
+<script src="base.js"></script>
+</body></html>

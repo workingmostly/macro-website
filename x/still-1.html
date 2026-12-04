@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Launch post, card 1: two drags</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="still.css">
+<style>
+  /* 02-drag's phone at 4:5: the calories step mid-drag at 580, the fingertip on the fill's edge
+     (native y 789), running off the bottom. The brand lockup stands in for the eyebrow on card 1. */
+  #ph { --w: 452px; left: 134px; top: 348px; height: 552px; }   /* ends below the 580, with "Kcal" just off the card */
+  .head { top: 36px; } .head h1 { margin-top: 24px; }       /* room under the logo */
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-120px; top:220px; width:700px; height:900px; --c:var(--green); opacity:.42"></div>
+  <div class="blob" style="left:260px;  top:200px; width:700px; height:900px; --c:var(--blue); opacity:.26"></div>
+
+  <div class="head">
+    <div class="lock"><img src="../app-store/assets/icons/AppIcon-1024.png" alt="">Macro</div>
+    <h1>Two drags and<br>you’re&nbsp;done.</h1>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="../app-store/assets/screens/entry-calories-mid.png" alt=""><div class="island"></div>
+        <div class="drag" style="left:85%; top:calc(var(--px) * 789)"><div class="trail"></div><div class="tip"></div><svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="rgba(10,10,10,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>

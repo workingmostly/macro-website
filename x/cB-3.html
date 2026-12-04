@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>Carousel B, card 3: 0 accounts</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --W: 720px; --H: 900px; }
+  #stage { background: var(--night); color: #fff; }
+  .top { position: absolute; left: 56px; top: 66px; font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 40px; letter-spacing: -0.01em; color: var(--green); }
+  .num { position: absolute; left: 18px; top: 100px; font-family: 'Inter', sans-serif; font-weight: 150;
+    font-size: 520px; line-height: 1; letter-spacing: -0.04em; }
+  .word { position: absolute; left: 52px; top: 562px; font-family: 'Inter Tight', sans-serif; font-weight: 600;
+    font-size: 118px; line-height: 1; letter-spacing: -0.045em; }
+  .sub { position: absolute; left: 56px; right: 56px; top: 742px; margin: 0; max-width: none;
+    font-size: 44px; line-height: 1.2; letter-spacing: -0.015em; color: #a1a1a6; }
+  /* Two small stat tiles in the right column, the same size and place as card 1's real tiles,
+     set like the app's entry screens: a thin numeral over its unit. */
+  .stat { position: absolute; left: 402px; width: 262px; height: 179px; border-radius: 30px;
+    background: #1c1c1e; box-shadow: 0 0 0 1px rgba(255,255,255,.06);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .stat b { font-weight: 200; font-size: 104px; line-height: 1; letter-spacing: -0.03em; }
+  .stat span { margin-top: 4px; font-size: 40px; font-weight: 500; letter-spacing: -0.01em; color: #a1a1a6; }
+</style></head>
+<body><div id="stage">
+  <div class="top">Privacy</div>
+  <div class="num">0</div>
+  <div class="word">accounts.</div>
+  <div class="stat" style="top:184px"><b>0</b><span>ads</span></div>
+  <div class="stat" style="top:379px"><b>0</b><span>trackers</span></div>
+  <p class="sub">Your meals stay on your iPhone and your own iCloud.</p>
+</div>
+<script src="base.js"></script>
+</body></html>

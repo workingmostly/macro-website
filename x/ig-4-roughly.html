@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 4: roughly right</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* The site's "Why it works" (Philosophy.astro) on its surface grey: the two lines of handwriting
+     write themselves in place, at the same pace, a loop every 0.25 s. The neat one stops at a full
+     stop; the loose one keeps going off the edge. */
+  #stage { background: var(--surface); }
+  svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style></head>
+<body><div id="stage">
+  <div class="head">
+    <p class="eyebrow" style="color:var(--orange)">Why it works</p>
+    <h1>Roughly right every day<br>beats perfectly right<br>for a&nbsp;week.</h1>
+    <p class="sub">You don’t need to know that dinner was 612 calories. About 600 is close&nbsp;enough.</p>
+  </div>
+
+  <svg class="lines" viewBox="0 0 1080 1440" fill="none" aria-hidden="true">
+    <g transform="translate(-20,125)">
+      <path id="rough" stroke="#34c759" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path id="perfect" stroke="#6e6e73" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle id="stop" fill="#6e6e73"></circle>
+    </g>
+  </svg>
+</div>
+<script src="ig-handwriting.js"></script>
+<script>
+  // ./video.sh ig-4-roughly records it; ?t=4.8 is the last frame (the still).
+  var PER_LOOP = 0.25, START = 0.2;
+  var rough = document.getElementById('rough'), perfect = document.getElementById('perfect'), stop = document.getElementById('stop');
+  rough.setAttribute('d', ROUGH); perfect.setAttribute('d', PERFECT);
+  stop.setAttribute('cx', FULL_STOP.cx); stop.setAttribute('cy', FULL_STOP.cy); stop.setAttribute('r', FULL_STOP.r);
+  function draw(path, len, loops, t) {
+    var p = Math.max(0, Math.min(1, (t - START) / (loops * PER_LOOP)));
+    path.style.strokeDasharray = len + ' ' + len;
+    path.style.strokeDashoffset = len * (1 - p);
+    path.style.opacity = p > 0 ? 1 : 0;          // no dot from the round cap before it starts
+  }
+  window.Anim = {
+    duration: 4.8,
+    seek: function (t) {
+      draw(perfect, PERFECT_LENGTH, 7, t);
+      draw(rough, ROUGH_LENGTH, 40, t);
+      var end = START + 7 * PER_LOOP;
+      stop.style.opacity = Math.max(0, Math.min(1, (t - end) / 0.15));
+    }
+  };
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '4.8'));
+</script>
+</body></html>
