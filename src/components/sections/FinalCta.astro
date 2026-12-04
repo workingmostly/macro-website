@@ -22,7 +22,9 @@ import { site } from '../../config';
         Get it on the App Store and start tracking today.
       </p>
       <div class="mt-10 flex flex-col items-center gap-4">
-        <a href={site.appStoreUrl} target="_blank" rel="noopener" data-cta class="btn btn-light h-14 px-9 text-[17px]">{site.ctaLabel}</a>
+        <a href={site.appStoreUrl} target="_blank" rel="noopener" data-cta class="store-badge">
+          <img src="/app-store-badge.svg" alt={site.ctaLabel} width="168" height="56" />
+        </a>
         <span class="text-sm text-white/45">{site.availability}</span>
       </div>
     </div>

@@ -12,8 +12,8 @@ const links = [
 
 <!-- On mobile it sits above the hero card. From sm up it sits inset inside the card, and from lg up (where the hero
      text is left-aligned) the logo lines up with the headline. At the top it lies flat on the page, with no bar behind
-     it; as you scroll it lifts off into a floating bar (see .nav in global.css). Its button only shows while no other
-     "Download on the App Store" button is on screen. Until then the links sit on the right; when it slides in from the right they
+     it; as you scroll it lifts off into a floating bar (see .nav in global.css). Its Download button only shows while no
+     App Store badge is on screen. Until then the links sit on the right; when it slides in from the right they
      move to the centre. The logo and the button each sit in a group that takes an equal share of the spare space,
      which is what centres the links between them. Below md, where there are no links, the logo waits in the middle
      of the bar instead, and slides over to the left as the button slides in. -->
@@ -46,7 +46,7 @@ const links = [
               rel="noopener"
               class="nav-cta btn btn-primary ml-[18px] h-12 px-6 text-[15px]"
             >
-              <span class="lg:hidden">{site.navCtaLabel}</span><span class="hidden lg:inline">{site.ctaLabel}</span>
+              {site.navCtaLabel}
             </a>
           </div>
         </div>
@@ -70,8 +70,8 @@ const links = [
     update();
     window.addEventListener('scroll', update, { passive: true });
 
-    // Every other "Download on the App Store" button on the page is marked data-cta. The nav's own one shows only while none of
-    // them is on screen, so there's never more than one asking at a time. One that's slid up under the nav counts as
+    // Every App Store badge on the page is marked data-cta. The nav's Download button shows only while none of them is on
+    // screen, so there's never more than one asking at a time. One that's slid up under the nav counts as
     // gone. On pages without one (the privacy policy) the CSS never hides it, so there's nothing to watch.
     const onScreen = new Set<Element>();
     const io = new IntersectionObserver(
@@ -83,7 +83,7 @@ const links = [
         header.toggleAttribute('data-show-cta', onScreen.size === 0);
 
         // The first call just sets where the page starts (say, opened partway down, or on a screen too short to show
-        // the hero's button), so that lands instantly. Reading offsetWidth applies it before data-ready switches the
+        // the hero's badge), so that lands instantly. Reading offsetWidth applies it before data-ready switches the
         // transitions on; only changes after that slide.
         if (!header.hasAttribute('data-ready')) {
           void header.offsetWidth;

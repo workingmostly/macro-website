@@ -114,12 +114,31 @@
   .btn-primary:hover {
     background: var(--color-ios-blue-dark);
   }
-  .btn-light {
-    background: #fff;
-    color: var(--color-ink);
+
+  /* Apple's "Download on the App Store" badge (public/app-store-badge.svg), used as it comes: no recolouring, no
+     shadow, at least 40px tall. Apple asks for clear space of a quarter of its height on every side, which the gaps
+     around it give. It presses in like the buttons and dims slightly on hover. */
+  .store-badge {
+    display: inline-block;
+    border-radius: 9px;
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
   }
-  .btn-light:hover {
-    background: #e8e8ed;
+  .store-badge img {
+    display: block;
+    width: auto;
+    height: 56px;
+  }
+  .store-badge:hover {
+    opacity: 0.85;
+  }
+  .store-badge:active {
+    transform: scale(0.97);
+  }
+  .store-badge:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-ios-blue) 45%, transparent);
+    outline-offset: 3px;
   }
 
   /* The nav. --lift runs from 0, at the top of the page, to 1 once it's scrolled a little (set by the script in
@@ -152,7 +171,7 @@
     backdrop-filter: blur(calc(24px * var(--lift))) saturate(calc(1 + 0.5 * var(--lift)));
   }
 
-  /* The nav's button, shown only while no other "Download on the App Store" button is on screen. Showing it moves three things
+  /* The nav's Download button, shown only while no App Store badge is on screen. Showing it moves three things
      together, over the same 450ms:
      - Its slot opens from nothing. Until then the button sits parked just past the bar's right edge, where .nav-clip
        cuts it off, so it slides in from the right.
@@ -162,7 +181,7 @@
        add up to 1, so the share moves in step with the button.
      - The bar's right corners go from matching the left ones (24px, around the logo) to matching the button (32px,
        its 24px radius plus the 8px gap), so the curves stay concentric.
-     The hidden state only applies on pages that have another button to defer to. Nothing animates until the script
+     The hidden state only applies on pages that have an App Store badge to defer to. Nothing animates until the script
      has set the starting state (data-ready), so the button never slides in as the page loads. */
   .nav-bar::before,
   .nav-clip {

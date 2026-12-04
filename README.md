@@ -15,7 +15,7 @@ npm run preview   # serves dist/
 
 ## Things to change
 
-- **App Store link, contact email:** `src/config.ts`. Every "Download on the App Store" button reads from here.
+- **App Store link, contact email:** `src/config.ts`. The App Store badges, the nav's Download button and the footer link all read from here. The badge is `public/app-store-badge.svg`, Apple's own artwork: use it unaltered.
 - **Copy:** each section is its own file in `src/components/sections/`, in page order in `src/pages/index.astro`.
 
 ## How the phone mockups work
