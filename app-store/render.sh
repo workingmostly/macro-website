@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Renders every slide (NN-name.html in this folder) to:
 #   6.9/NN-name.png  1320 x 2868  (6.9" iPhone)
-#   6.3/NN-name.png  1206 x 2622  (6.3" iPhone; same design, scaled by base.js via ?size=63)
+#   6.3/NN-name.png  1206 x 2622  (6.3" iPhone; the 6.9" render scaled down, see below)
 # Usage: ./render.sh            all slides
 #        ./render.sh 03-voice   one slide (name without .html)
 set -e
@@ -22,7 +22,11 @@ if [[ -n "$1" ]]; then slides=("$1.html"); else slides=([0-9][0-9]-*.html); fi
 for f in $slides; do
   n=${f:r}
   shoot "$f" "6.9/$n.png" 1320 2868 ""
-  shoot "$f" "6.3/$n.png" 1206 2622 "?size=63"
+  # The 6.3" size is the 6.9" render scaled by height to 2622 (1207 wide) with the extra pixel cut
+  # off the right, which is what base.js's ?size=63 does. Rendering ?size=63 in Chrome instead
+  # sometimes left a white tile in a card's corner (seen on 08-privacy).
+  sips --resampleHeight 2622 "6.9/$n.png" --out "6.3/$n.png" >/dev/null
+  sips -c 2622 1206 --cropOffset 0 0 "6.3/$n.png" >/dev/null
   echo "rendered $n"
 done
 

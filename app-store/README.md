@@ -19,8 +19,8 @@ on one shared layout so they line up side by side in the store:
 | 1 | `01-today.html` | Calories and protein | Food tracking, / without the fixation. | Today with the totals card opened (`today-expanded.png`); green and blue washes |
 | 2 | `02-drag.html` | How it works | Log a meal / in two drags. | The calories step mid-drag (`entry-calories-mid.png`, 580 kcal, the fill about three-quarters up), with a fingertip on the fill's edge, the trail it left and an up arrow (`.drag` in base.css). The app's two-step bar at the top shows protein comes next |
 | 3 | `03-voice.html` | Voice · needs iOS 26 | Just say / what you ate. | What was said, the real Listening bar and the logged banner stacked under the header, then Today with the meal added (`voice-logged.png`), lower and running off the bottom; nothing overlaps the phone |
-| 4 | `04-week.html` | Summary | Your week, / ticked off. | The Summary tab |
-| 5 | `05-goals.html` | Goals | Set your goals / in seconds. | The "Set your goals" page of onboarding (`onboarding-goals.png`) |
+| 4 | `04-week.html` | Summary | Your week, / at a glance. | The Summary tab |
+| 5 | `05-goals.html` | Goals | Set your goals / in seconds. | The "Set your goals" page of onboarding, with its back and Start tracking buttons moved up so they show at the usual phone height (`onboarding-goals-buttons-up.png`, made from `onboarding-goals.png` by the `.swift` file beside it) |
 | 6 | `06-widgets.html` | Macro+ · Widgets | What's left, / at a glance. | Four real widget previews at 1.15x (Lock Screen at 1.35x), no phone |
 | 7 | `07-icons.html` | Macro+ · App icons | Make it / yours. | The in-app App Icon picker |
 | 8 | `08-privacy.html` | Privacy | Your food is / your business. | The site's Privacy list in a blue card, then a dark sign-off card like Compare's Macro card |
@@ -35,7 +35,7 @@ on one shared layout so they line up side by side in the store:
 Needs Google Chrome in /Applications. Writes:
 
 - `6.9/NN-name.png` at 1320 x 2868 (6.9" display)
-- `6.3/NN-name.png` at 1206 x 2622 (6.3" display, the same design zoomed by `base.js` via `?size=63`)
+- `6.3/NN-name.png` at 1206 x 2622 (6.3" display: the 6.9" render scaled down by height, with the spare pixel cut off the right. Rendering it in Chrome at `?size=63` sometimes left a white tile in a card corner)
 
 It finishes by checking every PNG's size and that it has no alpha channel.
 
@@ -65,7 +65,7 @@ widgets and app-icons slides.
   it whatever the line count), `.wash` (How it works radial wash), `.blob` (soft glow, blur baked into a
   gradient), `.device` (the site's iPhone frame), `.crop` (callouts), `.bubble`, `.badge`, numerals.
   The site is laid out for a ~440pt viewport and this canvas is 3x that, so site sizes are scaled ~3x.
-- `base.js`: sizes the callouts and handles the 6.3" size.
+- `base.js`: sizes the callouts. `?size=63` still previews the 6.3" size in a browser.
 - A phone: `<div class="device" id="ph" style="--w:800px; left; top"><div class="scr"><img src="assets/screens/x.png"><div class="island"></div><div class="home"></div></div></div>`.
   This is the site's `.phone-device` (417 x 876pt, 12pt bezel, 68/56pt radii, Dynamic Island, light rings,
   soft shadow) at width `--w`. `.home` is the home indicator, for phones shown in full. `.touch` inside

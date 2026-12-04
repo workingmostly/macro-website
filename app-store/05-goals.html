@@ -4,8 +4,10 @@
 <link rel="stylesheet" href="base.css">
 <style>
   /* The "Set your goals" page of onboarding: the same calorie and protein rows as Settings, with
-     the calculator a tap away. The phone sits 80px lower than on the other slides, so the page's
-     Start tracking button falls wholly below the slide instead of being half cut off. */
+     the calculator a tap away. The phone sits where it does on the other slides. At that height the
+     real page's back and Start tracking buttons would be half cut off at the bottom, so the capture
+     used is onboarding-goals-buttons-up.png: onboarding-goals.png with that row of buttons moved up
+     210px into the empty space above it (assets/screens/onboarding-goals-buttons-up.swift). */
 </style></head>
 <body><div id="stage">
   <div class="blob" style="left:-360px; top:700px; width:1000px; height:1900px; --c:var(--orange); opacity:.30"></div>
@@ -17,8 +19,8 @@
   </div>
 
   <div class="clip">
-    <div class="device hero" id="ph" style="top:700px; height:2168px;">
-      <div class="scr"><img src="assets/screens/onboarding-goals.png" alt=""><div class="island"></div></div>
+    <div class="device hero" id="ph">
+      <div class="scr"><img src="assets/screens/onboarding-goals-buttons-up.png" alt=""><div class="island"></div></div>
     </div>
   </div>
 </div>
