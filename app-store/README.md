@@ -90,3 +90,11 @@ The captures come from a debug build of the app in the iOS Simulator (iPhone 18 
 `-demoWeek YES` (a believable week of meals) and, for voice, `-demoVoice "<sentence>"` (a made-up voice, since
 the Simulator can't recognise speech). Both flags only exist in debug builds. The week slide shows the current
 week, so recapture `summary-after-dinner.png` on a Saturday or Sunday for a fuller week.
+
+`onboarding-goals.png` is a real first launch: a fresh install (uninstall first, so there are no meals),
+which opens on Summary's empty state with onboarding over it, and no `-demoWeek`. To land on the Set your
+goals page it needs a capture-only flag, `-captureGoalsPage YES`, that isn't in the app: add it to a throwaway
+copy (in `OnboardingView.init`, start on `pages.last` when it's set). An unsigned simulator build also needs
+`-iCloudSyncEnabled NO`, or CloudKit setup crashes on launch. Then rerun
+`swift onboarding-goals-buttons-up.swift onboarding-goals.png onboarding-goals-buttons-up.png` in
+`assets/screens/` and `./render.sh 05-goals`.
