@@ -152,7 +152,7 @@
     backdrop-filter: blur(calc(24px * var(--lift))) saturate(calc(1 + 0.5 * var(--lift)));
   }
 
-  /* The nav's button, shown only while no other "Join the beta" button is on screen. Showing it moves three things
+  /* The nav's button, shown only while no other "Download on the App Store" button is on screen. Showing it moves three things
      together, over the same 450ms:
      - Its slot opens from nothing. Until then the button sits parked just past the bar's right edge, where .nav-clip
        cuts it off, so it slides in from the right.

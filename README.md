@@ -15,7 +15,7 @@ npm run preview   # serves dist/
 
 ## Things to change
 
-- **TestFlight / App Store link, contact email:** `src/config.ts`. Every "Join the beta" button reads from here.
+- **App Store link, contact email:** `src/config.ts`. Every "Download on the App Store" button reads from here.
 - **Copy:** each section is its own file in `src/components/sections/`, in page order in `src/pages/index.astro`.
 
 ## How the phone mockups work
