@@ -2,7 +2,7 @@
    on the 3:4 profile grid. Designed at 720 x 960 CSS px; videos record at 1.5x (1080 x 1440) and
    stills render at 2x, then go down to 1080 x 1440. On a phone a slide fills the width (about
    0.54x), so the type is set for reading, not for X's thumbnail-sized cards.
-   Keep clear of Instagram's overlays: the n/6 counter (top right) and the mute icon (bottom right). */
+   Keep clear of Instagram's overlays: the n/7 counter (top right) and the mute icon (bottom right). */
 :root { --W: 720px; --H: 960px; }
 .head { position: absolute; z-index: 3; left: 53px; right: 53px; top: 60px; }
 .head .eyebrow { font-size: 19px; letter-spacing: 0.14em; }

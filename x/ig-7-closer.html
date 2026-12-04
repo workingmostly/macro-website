@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<title>Instagram launch, slide 7: closer</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
+<style>
+  /* The closer: the site's final call to action (src/components/sections/FinalCta.astro) at 3:4,
+     full bleed. The icon over the Macro+ glow, the site's line, Apple's badge and the address, then
+     three phones rising from the bottom as on the site: Today straight on, with the calorie step
+     and the week tilted and dimmed behind it, so the last slide is an overview of the app. The side
+     phones sit 78% of their width out from the middle, as on the site. All three are one day's data:
+     the 580 kcal dinner from slide 2 (today-dinner-580: 1,735 / 2,200, 120 / 160 g), and the week
+     captured from the same demo data (summary-1735), where Friday is still under its goal. */
+  #stage { background: var(--night); color: #fff; }
+  .floor { position: absolute; inset: auto 0 0 0; height: 70%;
+           background: radial-gradient(50% 60% at 50% 100%, rgba(52,199,89,.30), transparent); }
+  .top { position: absolute; z-index: 3; left: 0; right: 0; top: 66px; text-align: center; }
+  .mark { position: relative; width: 96px; height: 96px; margin: 0 auto; }
+  /* The site's .plus-glow, still: green and blue behind the icon. */
+  .mark .glow { position: absolute; inset: -60px; border-radius: 50%;
+                background: radial-gradient(closest-side at 42% 56%, rgba(52,199,89,.42), transparent 100%),
+                            radial-gradient(closest-side at 58% 44%, rgba(0,122,255,.38), transparent 100%); }
+  .mark img { position: relative; width: 96px; height: 96px; border-radius: 22.5%;
+              box-shadow: 0 0 0 1.5px rgba(255,255,255,.15); }
+  .top h1 { margin-top: 30px; color: #fff; font-size: 62px; line-height: 0.98; letter-spacing: -0.045em; }
+  .top .sub { margin: 18px auto 0; font-size: 24px; line-height: 1.36; letter-spacing: -0.008em; color: rgba(255,255,255,.6); }
+  /* Apple's badge, as supplied: the black one, whose grey hairline holds it on a dark ground.
+     Secondary to the headline, at least 40px on screen, clear space a quarter of its height. */
+  .get { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .get img { display: block; height: 76px; }   /* about 41pt where a slide shows ~390pt wide */
+  .get span { font-size: 25px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,.6); }
+
+  .device { box-shadow: 0 0 0 calc(var(--w) * 2 / 417) #d6d6db, 0 0 0 calc(var(--w) * 3.5 / 417) #8e8e93,
+                        0 40px 80px -30px rgba(0,0,0,.8); }
+  .side { --w: 262px; top: 600px; height: 560px; filter: brightness(.8); }
+  #left  { left: 25px;  transform: rotate(-8deg); transform-origin: 50% 0; }
+  #right { left: 433px; transform: rotate(8deg);  transform-origin: 50% 0; }
+  #mid { --w: 300px; left: 210px; top: 548px; height: 412px; z-index: 2; }
+</style></head>
+<body><div id="stage">
+  <div class="floor"></div>
+
+  <div class="top">
+    <div class="mark"><div class="glow"></div><img src="../app-store/assets/icons/AppIcon-1024.png" alt=""></div>
+    <h1>Track your food<br>without the&nbsp;faff.</h1>
+    <p class="sub">Get it on the App Store and start tracking&nbsp;today.</p>
+    <div class="get"><img src="assets/app-store-badge.svg" alt="Download on the App Store"><span>usemacro.app</span></div>
+  </div>
+
+  <div class="clip">
+    <div class="device run side" id="left">
+      <div class="scr"><img src="assets/entry-calories-580.png" alt=""><div class="island"></div></div>
+    </div>
+    <div class="device run side" id="right">
+      <div class="scr"><img src="assets/summary-1735.png" alt=""><div class="island"></div></div>
+    </div>
+    <div class="device run" id="mid">
+      <div class="scr"><img src="assets/today-dinner-580.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+</body></html>
