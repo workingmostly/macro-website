@@ -4,9 +4,10 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
   /* The closer: the site's final call to action (src/components/sections/FinalCta.astro) at 3:4,
-     full bleed. The icon over the Macro+ glow, the site's line, Apple's badge and the address, then
-     three phones rising from the bottom as on the site: Today straight on, with the calorie step
-     and the week tilted and dimmed behind it, so the last slide is an overview of the app. The side
+     full bleed. The icon over the Macro+ glow, the tagline as the last word, Apple's badge with the
+     address centred under it, then three phones rising from the bottom as on the site: Today
+     straight on, with the calorie step and the week tilted and dimmed behind it, so the last slide
+     is an overview of the app. The side
      phones sit 78% of their width out from the middle, as on the site. All three are one day's data:
      the 580 kcal dinner from slide 2 (today-dinner-580: 1,735 / 2,200, 120 / 160 g), and the week
      captured from the same demo data (summary-1735), where Friday is still under its goal. */
@@ -22,10 +23,9 @@
   .mark img { position: relative; width: 96px; height: 96px; border-radius: 22.5%;
               box-shadow: 0 0 0 1.5px rgba(255,255,255,.15); }
   .top h1 { margin-top: 30px; color: #fff; font-size: 62px; line-height: 0.98; letter-spacing: -0.045em; }
-  .top .sub { margin: 18px auto 0; font-size: 24px; line-height: 1.36; letter-spacing: -0.008em; color: rgba(255,255,255,.6); }
   /* Apple's badge, as supplied: the black one, whose grey hairline holds it on a dark ground.
      Secondary to the headline, at least 40px on screen, clear space a quarter of its height. */
-  .get { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .get { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
   .get img { display: block; height: 76px; }   /* about 41pt where a slide shows ~390pt wide */
   .get span { font-size: 25px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,.6); }
 
@@ -41,8 +41,7 @@
 
   <div class="top">
     <div class="mark"><div class="glow"></div><img src="../app-store/assets/icons/AppIcon-1024.png" alt=""></div>
-    <h1>Track your food<br>without the&nbsp;faff.</h1>
-    <p class="sub">Get it on the App Store and start tracking&nbsp;today.</p>
+    <h1>Track your food<br>without the&nbsp;fixation.</h1>
     <div class="get"><img src="assets/app-store-badge.svg" alt="Download on the App Store"><span>usemacro.app</span></div>
   </div>
 
