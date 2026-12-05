@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960"><meta name="x-supersample" content="2">
 <title>Instagram launch, slide 1: cover</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
@@ -13,6 +13,16 @@
      secondary to the name, at least 40px on screen, clear space a quarter of its height */
   .top .badge { display: block; margin: 24px auto 0; height: 70px; }
   #ph { --w: 480px; left: 120px; top: 478px; height: 482px; }
+  /* The loop (./video.sh ig-1-cover): kept quiet, since its first frame is the carousel's cover and
+     the grid tile. The glows drift and breathe (ig-drift.js, twice as far here as on the other slides),
+     the phone sinks a few px and comes back up (down, so its bottom edge stays off the page), and once
+     a loop a faint light passes over the icon. Frame 0 is the still, and the loop runs back into it.
+     x-supersample records it at 3x and scales it down, so the moving capture's hairlines don't flicker. */
+  .glint { position: absolute; top: 0; left: calc(50% - 56px); width: 112px; height: 112px;
+           border-radius: 22.5%; overflow: hidden; display: none; pointer-events: none; }
+  .glint i { position: absolute; top: -40%; bottom: -40%; left: 0; width: 70%;   /* left: 0, or .top's centring starts it over the icon */
+             background: linear-gradient(90deg, transparent, rgba(255,255,255,.09) 50%, transparent);
+             transform-origin: 50% 50%; }
 </style></head>
 <body><div id="stage">
   <div class="blob" style="left:-170px; top:333px; width:700px; height:900px; --c:var(--green); opacity:.40"></div>
@@ -20,6 +30,7 @@
 
   <div class="top">
     <img class="icon" src="../app-store/assets/icons/AppIcon-1024.png" alt="">
+    <div class="glint"><i></i></div>
     <h1>Macro</h1>
     <p class="tag">Food tracking, without the&nbsp;fixation.</p>
     <img class="badge" src="assets/app-store-badge.svg" alt="Download on the App Store">
@@ -32,4 +43,28 @@
   </div>
 </div>
 <script src="base.js"></script>
+<script src="ig-drift.js"></script>
+<script>
+  (function () {
+    var T = 6, G = { at: 1.7, len: 1.8 };          // the loop; the light's pass over the icon
+    var ph = document.getElementById('ph');
+    var glint = document.querySelector('.glint'), band = glint.firstElementChild;
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    window.Anim = {
+      duration: T,
+      seek: function (t) {
+        t = ((t % T) + T) % T;
+        if (t === 0) { ph.style.transform = ''; glint.style.display = 'none'; return; }   // the still, untouched
+        ph.style.transform = 'translateY(' + (6 * (1 - Math.cos(2 * Math.PI * t / T)) / 2).toFixed(3) + 'px)';
+        var p = (t - G.at) / G.len;
+        glint.style.display = p > 0 && p < 1 ? 'block' : 'none';
+        if (p > 0 && p < 1) band.style.transform = 'translateX(' + (-110 + 280 * ease(p)).toFixed(1) + '%) rotate(20deg)';
+      }
+    };
+    // The glows are the motion here, so they drift twice as far as on the other slides: up to about
+    // 160px, bigger and brighter, then back. Slow, and frame 0 is the still, for the grid tile.
+    IgDrift.attach(Anim, { amp: 2 });
+    Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+  })();
+</script>
 </body></html>

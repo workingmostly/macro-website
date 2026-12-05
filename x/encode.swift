@@ -1,11 +1,12 @@
 // Encodes a folder of PNG frames (0000.png, 0001.png ...) into an H.264 MP4 with AVFoundation
 // (no ffmpeg needed). Used by video.sh.
-//   swiftc -O encode.swift -o .encode && ./.encode <framesdir> <fps> <out.mp4> [bitrate=10000000]
+//   swiftc -O encode.swift -o .encode && ./.encode <framesdir> <fps> <out.mp4> [bitrate=10000000] [WxH]
+// With WxH, frames recorded larger (supersampled) are scaled down to that size.
 import AVFoundation
 import AppKit
 
 let args = CommandLine.arguments
-guard args.count >= 4 else { print("usage: encode <framesdir> <fps> <out.mp4> [bitrate]"); exit(1) }
+guard args.count >= 4 else { print("usage: encode <framesdir> <fps> <out.mp4> [bitrate] [WxH]"); exit(1) }
 let dir = URL(fileURLWithPath: args[1])
 let fps = Int32(args[2])!
 let out = URL(fileURLWithPath: args[3])
@@ -15,7 +16,8 @@ let files = try FileManager.default.contentsOfDirectory(atPath: dir.path).filter
 guard let first = files.first, let img0 = NSImage(contentsOf: dir.appendingPathComponent(first))?.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
     print("no frames"); exit(1)
 }
-let W = img0.width, H = img0.height
+let outSize = args.count > 5 ? args[5].split(separator: "x").map { Int($0)! } : [img0.width, img0.height]
+let W = outSize[0], H = outSize[1]
 try? FileManager.default.removeItem(at: out)
 
 let writer = try AVAssetWriter(outputURL: out, fileType: .mp4)
@@ -56,6 +58,7 @@ for (i, f) in files.enumerated() {
         let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buf), width: W, height: H, bitsPerComponent: 8,
                             bytesPerRow: CVPixelBufferGetBytesPerRow(buf), space: space,
                             bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
+        ctx.interpolationQuality = .high
         ctx.draw(img, in: CGRect(x: 0, y: 0, width: W, height: H))
         CVPixelBufferUnlockBaseAddress(buf, [])
         adaptor.append(buf, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: fps))

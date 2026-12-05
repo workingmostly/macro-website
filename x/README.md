@@ -1,7 +1,8 @@
 # X (Twitter) posts
 
-A launch thread of six images plus a profile header, in the App Store screenshots' visual language,
-laid out landscape. Like `app-store/` and `instagram/`, this folder sits outside `public/`, so it
+For launch day, post **the 4:5 launch carousel** ("The launch post (out now)" below). The 16:9 thread
+described first (six images plus a profile header, in the App Store screenshots' visual language,
+laid out landscape) is an earlier plan for the launch, kept for reference; its profile header still applies. Like `app-store/` and `instagram/`, this folder sits outside `public/`, so it
 never ships with the site. Fonts, captures and icons are shared from `../app-store/assets/`.
 
 | File | Size | Says |
@@ -14,11 +15,77 @@ never ships with the site. Fonts, captures and icons are shared from `../app-sto
 | `png/05-privacy.png` | 3200 × 1800 | Privacy. Your food is your business. No account, no server, no ads, no trackers or analytics |
 | `png/06-widgets.png` | 3200 × 1800 | Macro+ · Widgets. What's left, at a glance. The real widget previews |
 
-16:9 is the shape X shows uncropped for a single image, on phones and the web. Post **one image per
-post** (a thread), not several in one post: X crops multi-image posts to other shapes. The header
+16:9 is the shape X shows uncropped for a single image, on phones and the web. That plan posted
+**one image per post** (a thread), because X crops multi-image posts that aren't 4:5 to other shapes
+(the carousel below is 4:5, which X shows whole). The header
 JPEG is there because X limits headers to 2 MB.
 
-## The announcement post (in review): a three-card carousel
+## The launch post (out now): the Instagram carousel at 4:5
+
+The seven Instagram launch slides (`../instagram/launch/`), redrawn for X's carousel at **4:5
+(1080 × 1350)**, animated the same way: 60 fps H.264, no sound. **Post these: `launch/1-cover.mp4` to `launch/7-closer.mp4`**. Cards 1, 4, 5, 6 and 7 also
+come as stills (`launch/1-cover.png`, `4-roughly-right.png`, `5-week.png`, `6-privacy.png`,
+`7-closer.png`, 1440 × 1800), as on Instagram, if you'd rather post an image there; X lets a post mix
+videos and images. Those of 1, 6 and 7 are the videos' first frames, `4-roughly-right.png` is the
+finished handwriting, and `5-week.png` is the week's last frame.
+
+X takes four media per post, so it's two posts: the first, with the App Store link, carries cards 1
+to 4, and a reply carries 5 to 7, keeping Instagram's order.
+
+| # | File | Kind | Says |
+| - | ---- | ---- | ---- |
+| 1 | `1-cover.mp4` | video, 6 s loop | The icon, "Macro", "Food tracking, without the fixation.", Apple's badge, and an iPhone on Today. The glows drift, the phone sinks a few px and comes back, a faint light passes over the icon |
+| 2 | `2-two-drags.mp4` | video, 6.7 s | How it works. Two drags and you're done. Calories 360 to 580, protein to 50, the emoji, the Log page. The glow is the step's colour: green, then blue for protein, then both on the Log page |
+| 3 | `3-voice.mp4` | video, 8.6 s | Voice · needs iOS 26. Or just say what you ate. "Double chicken wrap from Nando's", logged at 740 kcal · 74g |
+| 4 | `4-roughly-right.mp4` | video, 5.1 s | Why it works. Roughly right every day beats perfectly right for a week. The handwriting writes itself, holds, and fades |
+| 5 | `5-week.mp4` | video, 5.4 s | Summary. Your week, at a glance. The week builds up a day at a time to 3 of 4 days on track, the blue today ring jumping to each day as it lands and the glow turning amber or green with it |
+| 6 | `6-privacy.mp4` | video, 6 s loop | Privacy. Your food is your business. The four ticks swell in turn |
+| 7 | `7-closer.mp4` | video, 6 s loop | The icon's glow, "Track your food without the fixation.", Apple's badge, usemacro.app, three phones |
+
+What changed from Instagram: the page is 60 px shorter and the headlines are bigger (74 px rather
+than 56, on a 720 px design), because in the X feed a card shows at about 0.27x, half Instagram's
+size. Tapped open, a card fills the width at about 0.54x, as on Instagram, where the smaller lines
+read. To make room the phones on cards 2, 3 and 5 are smaller and start the same 51 px under the
+subline as on Instagram, so they don't crowd the text; on the cover and the closer they keep their size and are cropped 60 px
+higher. Card 4's headline is on four lines. The words are Instagram's.
+
+**Make them.** Sources are `live-1-cover.html` to `live-7-closer.html`, sharing `live.css`; each is
+its `ig-` page with the layout fitted to 720 × 900, using the same animation code (`still-anim.js`,
+`week-anim.js`, `ig-drift.js`, `glow-tint.js` for cards 2 and 5's coloured glows, `ig-handwriting.js`). `./video.sh live-2-drags` writes
+`png/live-2-drags.mp4` at 1080 × 1350 and 60 fps (the cover and the closer are recorded at 3x and
+scaled down, as on Instagram), and `./render.sh live-2-drags` the still; copy them into `launch/`
+under the card's name.
+
+**Post 1**, cards 1 to 4 (262 characters):
+
+> Macro is out now on the App Store.
+>
+> It's the quickest way to track calories and protein on iPhone. Two drags and you're done, or just say what you ate (that part needs iOS 26).
+>
+> No account, no ads, and nothing you log is ever sent to me.
+>
+> https://apps.apple.com/app/id6810695439
+
+**Post 2**, a reply with cards 5 to 7 and no link (265 characters):
+
+> The Summary tab shows your week at a glance: a day counts when calories land within 10% either way and protein gets close or goes over.
+>
+> And your food is your business. Estimates run on your iPhone, not in a data centre, and your meals sync only to your own iCloud.
+
+The badge is Apple's, so credit Apple once, in a third reply: *Apple, the Apple logo and App Store
+are trademarks of Apple Inc.*
+
+**Alt text** (add it on each card before posting):
+
+1. Video: The Macro app icon above the name "Macro", the line "Food tracking, without the fixation." and Apple's "Download on the App Store" badge. Below, an iPhone on Today: 2,005 of 2,200 calories, 154 of 160 g protein, with carbs and fat marked Estimated.
+2. Video: "How it works. Two drags and you're done." A finger drags calories up to 580, taps, drags protein to 50 g and picks the suggested burrito emoji, then the day's log appears with dinner added.
+3. Video: "Voice, needs iOS 26. Or just say what you ate." A finger holds the blue plus, which stretches into a listening bar while a speech bubble fills with "Double chicken wrap from Nando's". Macro logs Nando's Double Chicken Wrap to dinner: 740 calories and 74 g of protein.
+4. Video: "Why it works. Roughly right every day beats perfectly right for a week." Two hand-drawn lines of loops write themselves: a neat grey line of seven identical loops stops at a full stop, and a loose green line keeps going off the edge.
+5. Video: "Summary. Your week, at a glance." Macro's weekly summary fills in a day at a time, with a blue ring that jumps to each day as it lands. Monday is amber, under its goal, and its bar stops short of the goal line; Tuesday to Thursday are green and ticked. The count climbs to 3 of 4 days on track, with daily averages of 2,025 calories and 137 g of protein, and the ring ends on today, Friday, still short of its goal. The glow behind the phone turns amber or green with each day.
+6. Video: "Privacy. Your food is your business. Estimates run on your iPhone, not in a data centre." Four ticked rows: No server, no account. No ads, trackers or analytics. Meals kept on your iPhone. Synced only to your own iCloud.
+7. Video: The Macro app icon glowing green and blue on a dark background, above "Track your food without the fixation.", then Apple's "Download on the App Store" badge with usemacro.app under it. Three iPhones rise from the bottom: Today in front, with 1,735 of 2,200 calories and 120 of 160 g protein, and behind it the calorie step at 580 on the left and the week's summary on the right.
+
+## The announcement post (TestFlight, earlier): a three-card carousel
 
 Since mid-2026 X shows a post with several images as a sideways-scrolling carousel on iPhone,
 Android and the web. Every card shares one height and takes its width from its image's shape; in
@@ -156,7 +223,7 @@ crops at `data-s` 0.75 or less to stay sharp.
 Copy rules, as for the App Store: British English, no prices, don't say "free", say "needs iOS 26"
 wherever voice is the subject, and say "Macro+" on the widgets post.
 
-## The thread
+## The thread (earlier 16:9 plan)
 
 Post the App Store link in the first post. Replies with links get less reach, so the rest of the
 thread has none. Each post is under 280 characters.

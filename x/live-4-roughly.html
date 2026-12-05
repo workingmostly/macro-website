@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>X launch, card 4: roughly right</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="live.css">
+<style>
+  /* The site's "Why it works" (Philosophy.astro) on its surface grey: the two lines of handwriting
+     write themselves in place, at the same pace, a loop every 0.2 s. The neat one stops at a full
+     stop; the loose one keeps going off the edge. The video holds that for 2 s, then fades it out. */
+  #stage { background: var(--surface); }
+  svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style></head>
+<body><div id="stage">
+  <div class="head">
+    <p class="eyebrow" style="color:var(--orange)">Why it works</p>
+    <h1>Roughly right<br>every day beats<br>perfectly right<br>for a&nbsp;week.</h1>
+    <p class="sub">You don’t need to know that dinner was 612 calories. About 600 is close&nbsp;enough.</p>
+  </div>
+
+  <svg class="lines" viewBox="0 0 1080 1350" fill="none" aria-hidden="true">
+    <g transform="translate(-20,138)">
+      <path id="rough" stroke="#34c759" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path id="perfect" stroke="#6e6e73" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle id="stop" fill="#6e6e73"></circle>
+    </g>
+  </svg>
+</div>
+<script src="ig-handwriting.js"></script>
+<script>
+  // ./video.sh live-4-roughly records it; ?t=2.7 is where the writing stops (the still).
+  var PER_LOOP = 0.2, START = 0.2;     // seconds a loop of handwriting, and before the first
+  // Then it holds the finished lines long enough to read, and fades them out, so the loop starts again
+  // from the blank page it opens on rather than cutting back to it.
+  var DONE = 2.7, HOLD = 2.0, FADE = 0.4;   // DONE: the green line has just left the page (at about 2.65 s)
+  var svg = document.querySelector('svg.lines');
+  var rough = document.getElementById('rough'), perfect = document.getElementById('perfect'), stop = document.getElementById('stop');
+  rough.setAttribute('d', ROUGH); perfect.setAttribute('d', PERFECT);
+  stop.setAttribute('cx', FULL_STOP.cx); stop.setAttribute('cy', FULL_STOP.cy); stop.setAttribute('r', FULL_STOP.r);
+  function draw(path, len, loops, t) {
+    var p = Math.max(0, Math.min(1, (t - START) / (loops * PER_LOOP)));
+    path.style.strokeDasharray = len + ' ' + len;
+    path.style.strokeDashoffset = len * (1 - p);
+    path.style.opacity = p > 0 ? 1 : 0;          // no dot from the round cap before it starts
+  }
+  window.Anim = {
+    duration: DONE + HOLD + FADE,
+    seek: function (t) {
+      var fade = t - DONE - HOLD;
+      t = Math.min(t, DONE);                 // the hold and the fade show the finished frame
+      var f = Math.min(1, fade / FADE);
+      svg.style.opacity = fade > 0 ? (1 - f * f * (3 - 2 * f)).toFixed(4) : '';   // eased
+      draw(perfect, PERFECT_LENGTH, 7, t);
+      draw(rough, ROUGH_LENGTH, 40, t);
+      var end = START + 7 * PER_LOOP;
+      stop.style.opacity = Math.max(0, Math.min(1, (t - end) / 0.15));
+    }
+  };
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '2.7'));
+</script>
+</body></html>

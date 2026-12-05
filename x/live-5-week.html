@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>X launch, card 5: your week</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="live.css">
+<style>
+  /* The Summary tab, whole down to the chart's day labels: this week, 3 of 4 days on track. As a
+     video (./video.sh live-5-week) the week builds up, a day at a time (week-anim.js); ?t=5.4, the last
+     frame and the default, is the capture as it is (the still, 5-week.png). */
+  #ph { --w: 344px; left: 188px; top: 366px; height: 534px; }   /* the same crop as ig-5-week, smaller, 51px under the subline as there */
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-100px; top:400px; width:700px; height:700px; --c:var(--green); opacity:.34"></div>
+  <div class="blob" style="left:280px;  top:373px; width:700px; height:700px; --c:var(--blue); opacity:.24"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--blue)">Summary</p>
+    <h1>Your week,<br>at a&nbsp;glance.</h1>
+    <p class="sub">A day counts when calories land within 10% either way and protein gets close or goes&nbsp;over.</p>
+  </div>
+
+  <div class="clip">
+    <div class="device run" id="ph">
+      <div class="scr"><img src="assets/summary-1735.png" alt=""><div class="island"></div></div>
+    </div>
+  </div>
+</div>
+<script src="base.js"></script>
+<script src="week-anim.js"></script>
+<script src="ig-drift.js"></script>
+<script src="glow-tint.js"></script>
+<script>
+  window.Anim = WeekAnim;
+  Anim.mount(document.querySelector('#ph .scr'));
+  IgDrift.attach(Anim);   // the glows drift slowly behind it, back where they started by the end
+  // and take the colour of the day that has just landed (and is ringed): amber for Monday, under,
+  // green for Tuesday to Thursday, amber again for Friday, today, still under; so the loop opens amber
+  var D = Anim.DAYS;
+  GlowTint.attach(Anim, { start: ['amber', 'amber'], steps: [
+    { at: D[1].at, len: 0.4, to: ['green', 'green'] },
+    { at: D[4].at, len: 0.4, to: ['amber', 'amber'] }
+  ] });
+  var t = parseFloat(new URLSearchParams(location.search).get('t') || String(Anim.duration));
+  document.querySelector('#ph .wk-app > img').decode().then(function () { Anim.seek(t); });
+</script>
+</body></html>

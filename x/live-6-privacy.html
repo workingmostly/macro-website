@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>X launch, card 6: privacy</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="live.css">
+<style>
+  /* The site's Privacy section (src/components/sections/Privacy.astro) and the X card still-3, at
+     4:5 (ig-6-privacy, refitted), leaning on where things happen: on the iPhone, not in a data centre.
+     The call to action (Apple's badge and the address) is on the closer, live-7-closer.html.
+     The video (./video.sh live-6-privacy) is a quiet 6 s loop on the still: the glows drift (ig-drift.js),
+     and once a loop the ticks swell a little in turn, top to bottom. Frame 0 is the still. */
+  .priv { left: 53px; right: 53px; top: 322px; padding: 22px; box-shadow: 0 40px 80px -48px rgba(0,60,140,.35); }
+  .nos { display: grid; gap: 14px; }
+  .no { display: flex; align-items: center; gap: 20px; height: 106px; padding: 0 24px; white-space: nowrap; border-radius: 26px;
+        background: rgba(255,255,255,.8); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+  .no i { flex: none; position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); }
+  .no i svg { position: absolute; inset: 0; margin: auto; }
+</style></head>
+<body><div id="stage">
+  <div class="blob" style="left:-160px; top:200px; width:720px; height:900px; --c:var(--blue); opacity:.30"></div>
+  <div class="blob" style="left:260px;  top:340px; width:700px; height:900px; --c:var(--green); opacity:.22"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--blue)">Privacy</p>
+    <h1>Your food is<br>your&nbsp;business.</h1>
+    <p class="sub">Estimates run on your iPhone, not in a data&nbsp;centre.</p>
+  </div>
+
+  <div class="card blue priv"><div class="nos">
+    <div class="no"><i><svg width="25" height="25" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No server, no account</div>
+    <div class="no"><i><svg width="25" height="25" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> No ads, trackers or analytics</div>
+    <div class="no"><i><svg width="25" height="25" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Meals kept on your iPhone</div>
+    <div class="no"><i><svg width="25" height="25" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i> Synced only to your own iCloud</div>
+  </div></div>
+
+</div>
+<script src="base.js"></script>
+<script src="ig-drift.js"></script>
+<script>
+  (function () {
+    var T = 6, AT = 1.3, EACH = 0.16, LEN = 0.6, SWELL = 0.08;   // when the first tick swells, the gap to the next, how long, how much
+    var ticks = Array.prototype.slice.call(document.querySelectorAll('.no i'));
+    window.Anim = {
+      duration: T,
+      seek: function (t) {
+        t = ((t % T) + T) % T;
+        ticks.forEach(function (el, i) {
+          var p = (t - AT - i * EACH) / LEN, k = Math.pow(Math.sin(Math.PI * p), 2);   // eases in and out
+          el.style.transform = p > 0 && p < 1 ? 'scale(' + (1 + SWELL * k).toFixed(4) + ')' : '';
+        });
+      }
+    };
+    IgDrift.attach(Anim);
+    Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+  })();
+</script>
+</body></html>

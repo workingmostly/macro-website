@@ -3,7 +3,7 @@
 <title>Instagram launch, slide 3: voice</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
-  /* video-2 at 3:4: the bottom of Today rising under the bubble. Hold the +, say it, let go. */
+  /* video-2 at 3:4: the bottom of Today rising under the bubble. Hold Add, say it, let go. */
   #ph { --w: 600px; left: 60px; top: calc(920px - 600px * 876 / 417); }
   .rise { position: absolute; inset: 0;
           -webkit-mask-image: linear-gradient(to bottom, transparent 432px, #000 540px);
@@ -18,7 +18,7 @@
   <div class="head">
     <p class="eyebrow" style="color:var(--purple)">Voice · needs <span class="np">iOS</span>&nbsp;26</p>
     <h1>Or just say<br>what you&nbsp;ate.</h1>
-    <p class="sub">Hold the +, describe your meal and let go.<br>Macro estimates it on your&nbsp;iPhone.</p>
+    <p class="sub">Hold Add, describe your meal and let go.<br>Macro estimates it on your&nbsp;iPhone.</p>
   </div>
 
   <div class="rise">
@@ -31,9 +31,11 @@
 </div>
 <script src="base.js"></script>
 <script src="still-anim.js"></script>
+<script src="ig-drift.js"></script>
 <script>
   window.Anim = StillAnim.voice;
   Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  IgDrift.attach(Anim);   // the glows drift slowly behind it, back where they started by the end
   Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
 </script>
 </body></html>

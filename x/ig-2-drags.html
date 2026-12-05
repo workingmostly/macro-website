@@ -25,10 +25,33 @@
 </div>
 <script src="base.js"></script>
 <script src="still-anim.js"></script>
+<script src="ig-drift.js"></script>
+<script src="glow-tint.js"></script>
 <script>
   // ./video.sh ig-2-drags records png/ig-2-drags.mp4; ?t=2 shows any moment as a still
   window.Anim = StillAnim.drag;
+  // Quicker than X's video-1, and the calorie step is a whole gesture like the protein one: rather than
+  // opening mid-drag near the top (500 creeping to 580), the fill starts lower, at 360, its line clear
+  // below the number as protein's is at 35, with the finger already down and moving on the first frame
+  // (the drag began just before it). Each lift is at least 0.55 s before its tap, so the finger is gone before
+  // it comes back to tap. Mutates the shared timeline, so this page only.
+  var cal = Anim.C.cal;
+  cal.start = 360; cal.d = cal.scale.dragFor(cal.start, cal.end); cal.yLand = cal.yEnd + 3 * cal.d;
+  Object.assign(Anim.T.cal, { land: -0.2, drag: [-0.2, 0.8], lift: 0.95 });
+  Object.assign(Anim.T.pro, { land: 1.90, drag: [2.05, 2.85], lift: 2.95 });
+  Anim.T.taps = [1.50, 3.55, 4.40];
+  Anim.duration = Anim.T.end = 6.70;
   Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  IgDrift.attach(Anim);   // the glows drift slowly behind it, back where they started by the end
+  // and take the step's colour: green for calories, blue once the tap moves on to protein, then on
+  // the Log page, which shows both, green and blue again; the blue one turns green as the loop ends,
+  // so it starts again on the calorie step's green
+  var taps = Anim.T.taps;
+  GlowTint.attach(Anim, { start: ['green', 'green'], steps: [
+    { at: taps[0], len: 0.4, to: ['blue', 'blue'] },
+    { at: taps[2], len: 0.5, to: ['green', 'blue'] },
+    { at: Anim.duration - 0.5, len: 0.5, to: ['green', 'green'] }
+  ] });
   Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
 </script>
 </body></html>

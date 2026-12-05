@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x900">
+<title>X launch, card 3: voice</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="live.css">
+<style>
+  /* ig-3-voice at 4:5: the bottom of Today rising under the bubble. Hold Add, say it, let go. */
+  #ph { --w: 530px; left: 95px; top: calc(884px - 530px * 876 / 417); }   /* ig-3-voice smaller, so its first row still starts clear of the bubble */
+  .rise { position: absolute; inset: 0;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 448px, #000 556px);
+                  mask-image: linear-gradient(to bottom, transparent 448px, #000 556px); }
+  .bubble { right: 48px; top: 366px;   /* 51px under the subline, as on Instagram */
+            font-size: 26px; }
+  #ph .drag .tip { background: rgba(255,255,255,.22); backdrop-filter: none; }
+</style></head>
+<body><div id="stage" data-after="today-after-wrap.png" data-after-bare="today-after-wrap-bare.png" data-logged="voice-logged-wrap.png" data-words="1.10,1.42,1.70,1.98,2.20">
+  <div class="blob" style="left:-140px; top:240px; width:700px; height:900px; --c:var(--purple); opacity:.24"></div>
+  <div class="blob" style="left:240px;  top:220px; width:700px; height:900px; --c:var(--blue); opacity:.30"></div>
+
+  <div class="head">
+    <p class="eyebrow" style="color:var(--purple)">Voice · needs <span class="np">iOS</span>&nbsp;26</p>
+    <h1>Or just say<br>what you&nbsp;ate.</h1>
+    <p class="sub">Hold Add, describe your meal and let go.<br>Macro estimates it on your&nbsp;iPhone.</p>
+  </div>
+
+  <div class="rise">
+    <div class="device" id="ph">
+      <div class="scr"><div class="island"></div><div class="drag"><div class="tip"></div></div></div>
+    </div>
+  </div>
+
+  <div class="bubble">“Double chicken wrap from Nando’s”</div>
+</div>
+<script src="base.js"></script>
+<script src="still-anim.js"></script>
+<script src="ig-drift.js"></script>
+<script>
+  window.Anim = StillAnim.voice;
+  Anim.mount(document.querySelector('#ph .scr'), document.getElementById('stage'));
+  IgDrift.attach(Anim);   // the glows drift slowly behind it, back where they started by the end
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
+</body></html>

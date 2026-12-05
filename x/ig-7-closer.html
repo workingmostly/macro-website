@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="x-size" content="720x960"><meta name="x-supersample" content="2">
 <title>Instagram launch, slide 7: closer</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
@@ -10,14 +10,19 @@
      is an overview of the app. The side
      phones sit 78% of their width out from the middle, as on the site. All three are one day's data:
      the 580 kcal dinner from slide 2 (today-dinner-580: 1,735 / 2,200, 120 / 160 g), and the week
-     captured from the same demo data (summary-1735), where Friday is still under its goal. */
+     captured from the same demo data (summary-1735), where Friday is still under its goal.
+     The video (./video.sh ig-7-closer) is a quiet 6 s loop on the still: the icon's glow breathes
+     (ig-drift.js, in place) and the phones float a few px, out of step. Frame 0 is the still.
+     x-supersample records it at 3x and scales it down, so the moving captures' hairlines don't flicker. */
   #stage { background: var(--night); color: #fff; }
   .floor { position: absolute; inset: auto 0 0 0; height: 70%;
            background: radial-gradient(50% 60% at 50% 100%, rgba(52,199,89,.30), transparent); }
   .top { position: absolute; z-index: 3; left: 0; right: 0; top: 66px; text-align: center; }
   .mark { position: relative; width: 96px; height: 96px; margin: 0 auto; }
   /* The site's .plus-glow, still: green and blue behind the icon. */
-  .mark .glow { position: absolute; inset: -60px; border-radius: 50%;
+  /* opacity just under 1 so its breathing (ig-drift.js) never crosses 1: Chrome draws a fully opaque
+     layer another way, and the glow blinked as it did. */
+  .mark .glow { position: absolute; inset: -60px; border-radius: 50%; opacity: .996;
                 background: radial-gradient(closest-side at 42% 56%, rgba(52,199,89,.42), transparent 100%),
                             radial-gradient(closest-side at 58% 44%, rgba(0,122,255,.38), transparent 100%); }
   .mark img { position: relative; width: 96px; height: 96px; border-radius: 22.5%;
@@ -58,4 +63,27 @@
   </div>
 </div>
 <script src="base.js"></script>
+<script src="ig-drift.js"></script>
+<script>
+  (function () {
+    var T = 6;
+    function px(v) { return v.toFixed(3) + 'px'; }
+    var mid = document.getElementById('mid'), left = document.getElementById('left'), right = document.getElementById('right');
+    window.Anim = {
+      duration: T,
+      seek: function (t) {
+        t = ((t % T) + T) % T;
+        if (t === 0) { mid.style.transform = left.style.transform = right.style.transform = ''; return; }   // the still
+        var u = 2 * Math.PI * t / T;
+        // Today sinks a few px and comes back (down, so its bottom edge stays off the page); the side
+        // phones a little behind and ahead of it, keeping their tilt
+        mid.style.transform = 'translateY(' + px(6 * (1 - Math.cos(u)) / 2) + ')';
+        left.style.transform = 'translateY(' + px(4 * (1 - Math.cos(u - 1.1)) / 2 - 4 * (1 - Math.cos(1.1)) / 2) + ') rotate(-8deg)';
+        right.style.transform = 'translateY(' + px(4 * (1 - Math.cos(u + 1.1)) / 2 - 4 * (1 - Math.cos(1.1)) / 2) + ') rotate(8deg)';
+      }
+    };
+  })();
+  IgDrift.attach(Anim, { selector: '.mark .glow', amp: 0.6, move: false });
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+</script>
 </body></html>

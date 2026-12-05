@@ -5,7 +5,9 @@
 <style>
   /* The site's Privacy section (src/components/sections/Privacy.astro) and the X card still-3, at
      3:4, leaning on where things happen: on the iPhone, not in a data centre. The call to action
-     (Apple's badge and the address) is on the closer, ig-7-closer.html, so this card has the room. */
+     (Apple's badge and the address) is on the closer, ig-7-closer.html, so this card has the room.
+     The video (./video.sh ig-6-privacy) is a quiet 6 s loop on the still: the glows drift (ig-drift.js),
+     and once a loop the ticks swell a little in turn, top to bottom. Frame 0 is the still. */
   .priv { left: 53px; right: 53px; top: 330px; padding: 24px; box-shadow: 0 40px 80px -48px rgba(0,60,140,.35); }
   .nos { display: grid; gap: 14px; }
   .no { display: flex; align-items: center; gap: 20px; height: 112px; padding: 0 24px; white-space: nowrap; border-radius: 26px;
@@ -32,4 +34,23 @@
 
 </div>
 <script src="base.js"></script>
+<script src="ig-drift.js"></script>
+<script>
+  (function () {
+    var T = 6, AT = 1.3, EACH = 0.16, LEN = 0.6, SWELL = 0.08;   // when the first tick swells, the gap to the next, how long, how much
+    var ticks = Array.prototype.slice.call(document.querySelectorAll('.no i'));
+    window.Anim = {
+      duration: T,
+      seek: function (t) {
+        t = ((t % T) + T) % T;
+        ticks.forEach(function (el, i) {
+          var p = (t - AT - i * EACH) / LEN, k = Math.pow(Math.sin(Math.PI * p), 2);   // eases in and out
+          el.style.transform = p > 0 && p < 1 ? 'scale(' + (1 + SWELL * k).toFixed(4) + ')' : '';
+        });
+      }
+    };
+    IgDrift.attach(Anim);
+    Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '0'));
+  })();
+</script>
 </body></html>

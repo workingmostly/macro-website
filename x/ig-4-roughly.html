@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
   /* The site's "Why it works" (Philosophy.astro) on its surface grey: the two lines of handwriting
-     write themselves in place, at the same pace, a loop every 0.25 s. The neat one stops at a full
-     stop; the loose one keeps going off the edge. */
+     write themselves in place, at the same pace, a loop every 0.2 s. The neat one stops at a full
+     stop; the loose one keeps going off the edge. The video holds that for 2 s, then fades it out. */
   #stage { background: var(--surface); }
   svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 </style></head>
@@ -26,8 +26,12 @@
 </div>
 <script src="ig-handwriting.js"></script>
 <script>
-  // ./video.sh ig-4-roughly records it; ?t=4.8 is the last frame (the still).
-  var PER_LOOP = 0.25, START = 0.2;
+  // ./video.sh ig-4-roughly records it; ?t=2.7 is where the writing stops (the still).
+  var PER_LOOP = 0.2, START = 0.2;     // seconds a loop of handwriting, and before the first
+  // Then it holds the finished lines long enough to read, and fades them out, so the loop starts again
+  // from the blank page it opens on rather than cutting back to it.
+  var DONE = 2.7, HOLD = 2.0, FADE = 0.4;   // DONE: the green line has just left the page (at about 2.65 s)
+  var svg = document.querySelector('svg.lines');
   var rough = document.getElementById('rough'), perfect = document.getElementById('perfect'), stop = document.getElementById('stop');
   rough.setAttribute('d', ROUGH); perfect.setAttribute('d', PERFECT);
   stop.setAttribute('cx', FULL_STOP.cx); stop.setAttribute('cy', FULL_STOP.cy); stop.setAttribute('r', FULL_STOP.r);
@@ -38,14 +42,18 @@
     path.style.opacity = p > 0 ? 1 : 0;          // no dot from the round cap before it starts
   }
   window.Anim = {
-    duration: 4.8,
+    duration: DONE + HOLD + FADE,
     seek: function (t) {
+      var fade = t - DONE - HOLD;
+      t = Math.min(t, DONE);                 // the hold and the fade show the finished frame
+      var f = Math.min(1, fade / FADE);
+      svg.style.opacity = fade > 0 ? (1 - f * f * (3 - 2 * f)).toFixed(4) : '';   // eased
       draw(perfect, PERFECT_LENGTH, 7, t);
       draw(rough, ROUGH_LENGTH, 40, t);
       var end = START + 7 * PER_LOOP;
       stop.style.opacity = Math.max(0, Math.min(1, (t - end) / 0.15));
     }
   };
-  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '4.8'));
+  Anim.seek(parseFloat(new URLSearchParams(location.search).get('t') || '2.7'));
 </script>
 </body></html>

@@ -3,7 +3,9 @@
 <title>Instagram launch, slide 5: your week</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="ig.css">
 <style>
-  /* The Summary tab, whole down to the chart's day labels: this week, 3 of 4 days on track. */
+  /* The Summary tab, whole down to the chart's day labels: this week, 3 of 4 days on track. As a
+     video (./video.sh ig-5-week) the week builds up, a day at a time (week-anim.js); ?t=5.4, the last
+     frame and the default, is the capture as it is (the still, 5-week.png). */
   #ph { --w: 400px; left: 160px; top: 338px; height: 622px; }
 </style></head>
 <body><div id="stage">
@@ -23,4 +25,21 @@
   </div>
 </div>
 <script src="base.js"></script>
+<script src="week-anim.js"></script>
+<script src="ig-drift.js"></script>
+<script src="glow-tint.js"></script>
+<script>
+  window.Anim = WeekAnim;
+  Anim.mount(document.querySelector('#ph .scr'));
+  IgDrift.attach(Anim);   // the glows drift slowly behind it, back where they started by the end
+  // and take the colour of the day that has just landed (and is ringed): amber for Monday, under,
+  // green for Tuesday to Thursday, amber again for Friday, today, still under; so the loop opens amber
+  var D = Anim.DAYS;
+  GlowTint.attach(Anim, { start: ['amber', 'amber'], steps: [
+    { at: D[1].at, len: 0.4, to: ['green', 'green'] },
+    { at: D[4].at, len: 0.4, to: ['amber', 'amber'] }
+  ] });
+  var t = parseFloat(new URLSearchParams(location.search).get('t') || String(Anim.duration));
+  document.querySelector('#ph .wk-app > img').decode().then(function () { Anim.seek(t); });
+</script>
 </body></html>
