@@ -43,6 +43,10 @@ Voice logging, on iPhones with Apple Intelligence, works as the app's `VoiceHold
 
 `instagram/` holds the launch carousel as five editable SVGs (1080 × 1350), MP4 versions of the two step-count slides, and PNG previews in `instagram/previews/`. Drag the SVGs into Figma to edit; the caption and alt text are in `instagram/README.md`. The folder sits outside `public/`, so it never ships with the site.
 
+## LinkedIn post
+
+`linkedin/launch/` holds the launch post for LinkedIn: the X launch cards joined into one 4:5 video (a LinkedIn post takes one video, not several), its thumbnail, and the same cards as a PDF for a document post. The post text and how to post it are in `linkedin/launch/README.md`; `x/linkedin.sh` makes them. Like `instagram/` and `x/`, it sits outside `public/`, so it never ships with the site.
+
 ## Deploying
 
 `npm run build` produces a plain static site in `dist/`, so it can go on Vercel, Netlify, Cloudflare Pages or GitHub Pages with no adapter. Once there's a domain, set `site` in `astro.config.mjs` so Open Graph tags get absolute URLs.

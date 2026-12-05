@@ -54,7 +54,8 @@ its `ig-` page with the layout fitted to 720 × 900, using the same animation co
 `week-anim.js`, `ig-drift.js`, `glow-tint.js` for cards 2 and 5's coloured glows, `ig-handwriting.js`). `./video.sh live-2-drags` writes
 `png/live-2-drags.mp4` at 1080 × 1350 and 60 fps (the cover and the closer are recorded at 3x and
 scaled down, as on Instagram), and `./render.sh live-2-drags` the still; copy them into `launch/`
-under the card's name.
+under the card's name. `./linkedin.sh` joins the seven into the LinkedIn video and PDF
+(`../linkedin/launch/`).
 
 **Post 1**, cards 1 to 4 (262 characters):
 

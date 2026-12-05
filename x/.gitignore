@@ -1,2 +1,3 @@
-# compiled by video.sh from encode.swift
+# compiled by video.sh from encode.swift, and by linkedin.sh from stitch.swift
 .encode
+.stitch
